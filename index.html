@@ -4481,10 +4481,43 @@
         FATHERS_FAMILY_ORDER.forEach(function (k) { opts.push({ value: k, text: k }); });
         return opts;
       }
+      /* The study home lists the fathers themselves, shelved by
+         family, in the study's own order, and each father opens his
+         document in the library frame, where his writings stand
+         underneath him. The finder unit list is not used here: it
+         carries six writings as units in their own right (On the
+         Incarnation, Against Heresies, Confessions, The City of God,
+         Homilies on Romans, Letter to the Ephesians), and a study
+         home built from it set those writings beside the fathers as
+         peers, with five fathers (Ignatius, Irenaeus, Athanasius,
+         Chrysostom, Augustine) standing only as their writings. */
+      var FATHERS_HOME = [
+        { element: "fathers", title: "Clement of Rome", sub: "Apostolic Fathers \u00B7 The Church Fathers", topics: ["church"], lib: "fathers", libDoc: "clement-rome" },
+        { element: "fathers", title: "Ignatius of Antioch", sub: "Apostolic Fathers \u00B7 The Church Fathers", topics: ["church"], lib: "fathers", libDoc: "ignatius" },
+        { element: "fathers", title: "Polycarp of Smyrna", sub: "Apostolic Fathers \u00B7 The Church Fathers", topics: ["suffering"], lib: "fathers", libDoc: "polycarp" },
+        { element: "fathers", title: "The Didache", sub: "Apostolic Fathers \u00B7 The Church Fathers", topics: ["living", "church"], lib: "fathers", libDoc: "didache" },
+        { element: "fathers", title: "Justin Martyr", sub: "Early Church \u00B7 The Church Fathers", topics: ["christ", "discernment"], lib: "fathers", libDoc: "justin" },
+        { element: "fathers", title: "Irenaeus of Lyons", sub: "Early Church \u00B7 The Church Fathers", topics: ["trinity"], lib: "fathers", libDoc: "irenaeus" },
+        { element: "fathers", title: "Tertullian", sub: "Early Church \u00B7 The Church Fathers", topics: ["trinity"], lib: "fathers", libDoc: "tertullian" },
+        { element: "fathers", title: "Clement of Alexandria", sub: "Early Church \u00B7 The Church Fathers", topics: ["living"], lib: "fathers", libDoc: "clement-alexandria" },
+        { element: "fathers", title: "Origen", sub: "Early Church \u00B7 The Church Fathers", topics: ["scripture"], lib: "fathers", libDoc: "origen" },
+        { element: "fathers", title: "Cyprian of Carthage", sub: "Early Church \u00B7 The Church Fathers", topics: ["church"], lib: "fathers", libDoc: "cyprian" },
+        { element: "fathers", title: "Athanasius of Alexandria", sub: "Greek Fathers \u00B7 The Church Fathers", topics: ["trinity"], lib: "fathers", libDoc: "athanasius" },
+        { element: "fathers", title: "Basil of Caesarea", sub: "Greek Fathers \u00B7 The Church Fathers", topics: ["spirit", "creation"], lib: "fathers", libDoc: "basil" },
+        { element: "fathers", title: "Gregory of Nazianzus", sub: "Greek Fathers \u00B7 The Church Fathers", topics: ["trinity"], lib: "fathers", libDoc: "gregory-nazianzus" },
+        { element: "fathers", title: "Gregory of Nyssa", sub: "Greek Fathers \u00B7 The Church Fathers", topics: ["resurrection", "living"], lib: "fathers", libDoc: "gregory-nyssa" },
+        { element: "fathers", title: "John Chrysostom", sub: "Greek Fathers \u00B7 The Church Fathers", topics: ["justification"], lib: "fathers", libDoc: "chrysostom" },
+        { element: "fathers", title: "Cyril of Alexandria", sub: "Greek Fathers \u00B7 The Church Fathers", topics: ["christ"], lib: "fathers", libDoc: "cyril" },
+        { element: "fathers", title: "Ambrose of Milan", sub: "Latin Fathers \u00B7 The Church Fathers", topics: ["church", "worship"], lib: "fathers", libDoc: "ambrose" },
+        { element: "fathers", title: "Jerome", sub: "Latin Fathers \u00B7 The Church Fathers", topics: ["scripture"], lib: "fathers", libDoc: "jerome" },
+        { element: "fathers", title: "Augustine of Hippo", sub: "Latin Fathers \u00B7 The Church Fathers", topics: ["grace", "prayer", "heaven", "church"], lib: "fathers", libDoc: "augustine" },
+        { element: "fathers", title: "Leo the Great", sub: "Latin Fathers \u00B7 The Church Fathers", topics: ["christ"], lib: "fathers", libDoc: "leo" },
+        { element: "fathers", title: "Gregory the Great", sub: "Latin Fathers \u00B7 The Church Fathers", topics: ["preaching", "living"], lib: "fathers", libDoc: "gregory-great" }
+      ];
       function renderFathersList() {
         var wrap = el("fathersList"); if (!wrap) return;
         wrap.innerHTML = "";
-        var items = FINDER_ITEMS.filter(function (it) { return it.element === "fathers"; });
+        var items = FATHERS_HOME;
         var shown = 0;
         FATHERS_FAMILY_ORDER.forEach(function (fam) {
           if (!fathersTradState.all && !fathersTradState.set[fam]) return;
