@@ -710,6 +710,11 @@ function bindIndexRows(e){
   });
 }
 function openBook(e, bi){
+  var part = partsOf(e)[nav.partIdx], books = booksOf(part), b = books && books[bi];
+  /* A book holding a single group opens straight into that
+     group's reading (Caleb, Dec 29, 2026): no intermediate
+     page listing the one group as another card. */
+  if (b && pocGroups(part, b.start, b.end).length === 1){ openGroup(e, b.start, b.end, 0); return; }
   nav = { view:"book", entry:e, partIdx:nav.partIdx, tab:"reading", bookIdx:bi };
   renderBook();
 }
@@ -821,15 +826,17 @@ function pocGroupLabel(part, g){
 }
 function pocWholePart(e, part){ return !!(part.chapters && part.chapters.length && !booksOf(part)); }
 function pocMemberTitle(part, c){
-  return pocStripHead(part, c).replace(/^(Chapter|Rule) \d+\.\s+/, "");
+  var h = pocStripHead(part, c).replace(/^(Book|Part) \d+, /, "");
+  if (/^(Chapter|Rule|Homily|Letter|Section) \d+\.?\s*$/.test(h)) return "";
+  return h.replace(/^(Chapter|Rule|Homily|Letter|Section) \d+\.\s+/, "");
 }
 function pocGroupRowsHTML(e, part, from, to){
   var groups = pocGroups(part, from, to);
   return groups.map(function(g, gi){
     var members = [];
-    for (var ci = g.start; ci <= g.end; ci++) members.push(esc(pocMemberTitle(part, part.chapters[ci])));
+    for (var ci = g.start; ci <= g.end; ci++){ var mt = pocMemberTitle(part, part.chapters[ci]); if (mt) members.push(esc(mt)); }
     return '<button class="chap-row" data-group="' + gi + '"><span class="grow"><span class="c-title">' + esc(pocGroupLabel(part, g)) + '</span>' +
-      '<span class="c-sub">' + members.join(" \u00B7 ") + '</span></span><span class="chev" aria-hidden="true">&#8250;</span></button>';
+      (members.length ? '<span class="c-sub">' + members.join(" \u00B7 ") + '</span>' : '') + '</span></span><span class="chev" aria-hidden="true">&#8250;</span></button>';
   }).join("");
 }
 function openGroup(e, from, to, gi){
@@ -920,7 +927,7 @@ function unitChapterLabel(part, c, withBook){
   var bl = bookLabelOf(c.h);
   var short = pocShortHead(part, c), full = pocStripHead(part, c), bare = pocMemberTitle(part, c);
   var core = (bare && bare !== full) ? short + " \u00B7 " + bare : short;
-  return (withBook && bl) ? bl + " \u00B7 " + core : core;
+  return (withBook && bl && bl !== core) ? bl + " \u00B7 " + core : core;
 }
 function unitChapterSelectorHTML(part, from, to){
   if (!part.chapters || to - from < 1) return "";
