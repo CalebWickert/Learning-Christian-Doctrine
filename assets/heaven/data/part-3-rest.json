@@ -1,0 +1,89 @@
+{
+ "num": 3,
+ "anchors": [
+  {
+   "ref": "Acts 1:11",
+   "text": "who also said, “You men of Galilee, why do you stand looking into the sky? This Jesus, who was received up from you into the sky, will come back in the same way as you saw Him going into the sky.”"
+  },
+  {
+   "ref": "1 Thessalonians 4:16–17",
+   "text": "For the Lord Himself will descend from heaven with a shout, with the voice of the archangel and with God’s trumpet. The dead in Christ will rise first, then we who are alive, who are left, will be caught up together with them in the clouds to meet the Lord in the air. So we will be with the Lord forever."
+  },
+  {
+   "ref": "John 14:3",
+   "text": "If I go and prepare a place for you, I will come again and will receive you to myself; that where I am, you may be there also."
+  },
+  {
+   "ref": "1 Corinthians 15:42–44",
+   "text": "So also is the resurrection of the dead. The body is sown perishable; it is raised imperishable. It is sown in dishonour; it is raised in glory. It is sown in weakness; it is raised in power. It is sown a natural body; it is raised a spiritual body. There is a natural body and there is also a spiritual body."
+  },
+  {
+   "ref": "John 5:28–29",
+   "text": "Don’t marvel at this, for the hour comes in which all who are in the tombs will hear His voice and will come out; those who have done good, to the resurrection of life; and those who have done evil, to the resurrection of judgement."
+  },
+  {
+   "ref": "1 Corinthians 15:52–53",
+   "text": "in a moment, in the twinkling of an eye, at the last trumpet. For the trumpet will sound and the dead will be raised incorruptible, and we will be changed. For this perishable body must become imperishable, and this mortal must put on immortality."
+  },
+  {
+   "ref": "Philippians 3:21",
+   "text": "who will change the body of our humiliation to be conformed to the body of His glory, according to the working by which He is able even to subject all things to Himself."
+  },
+  {
+   "ref": "Daniel 12:2",
+   "text": "Many of those who sleep in the dust of the earth will awake, some to everlasting life, and some to shame and everlasting contempt."
+  },
+  {
+   "ref": "Acts 24:15",
+   "text": "having hope towards God, which these also themselves look for, that there will be a resurrection of the dead, both of the just and unjust."
+  }
+ ],
+ "context": {
+  "csub": "The Hope of Resurrection",
+  "ctx": [
+   "This part stands at the center of the New Testament hope. Christ will return in person, visibly and bodily, and at His coming the dead will be raised. Paul gives the fullest account in 1 Corinthians 15, the longest chapter on the resurrection in Scripture, and the Lord Himself promises the hour in John 5 when all who are in the tombs will hear His voice and come out.",
+   "The church has confessed this hope in every age. The creeds end with the resurrection of the body and the life everlasting, and the confessions of the Reformation keep the same order. The Heidelberg Catechism asks what comfort the resurrection of the flesh gives, and the Westminster Confession treats the resurrection of the dead and the raising of the unjust in its chapter on the state of men after death.",
+   "Two errors press upon this part in particular. The first denies the resurrection of the body and reduces the hope of heaven to the survival of the soul, as the Sadducees did when they came to Christ with their question. The second fixes dates for the return of Christ, though He taught that no one knows the day or the hour. Scripture answers both. The body will be raised, and the return will be sudden, so the church watches rather than calculates."
+  ],
+  "intro": [
+   "Part 3 turns from the state of the dead to the event that ends it. Death and the Present Heaven are an intermediate chapter, and this part takes up what brings that chapter to its close: the return of Christ and the resurrection of the body, for believers and unbelievers together.",
+   "The material is drawn from the two teachers of the study as a whole. In Bible Doctrine, Wayne Grudem treats the return of Christ and the resurrection, gathering the teaching of the whole New Testament and laying out fairly the points on which Christians differ. In Heaven, Randy Alcorn takes the risen body of Christ as the pattern of the resurrection body, recognizable and tangible and no longer subject to death.",
+   "The part is arranged in three sections. The Second Coming considers the return of Christ, personal, visible, and sudden, and the comfort and warning it carries. The Resurrection Body considers the body that will be raised, this body and yet transformed, sown in weakness and raised in power. All Will Be Raised considers the resurrection of the unjust as well as the just, and the change of believers who are alive at His coming."
+  ]
+ },
+ "articleKeys": [
+  "heidelberg",
+  "wcf"
+ ],
+ "videos": [
+  {
+   "id": "5BOKQ6e-jyY",
+   "title": "The Return: What Did Jesus Do?",
+   "speaker": "R.C. Sproul",
+   "channel": "Ligonier Ministries"
+  },
+  {
+   "id": "FA7DQwtg4-I",
+   "title": "In the Likeness of His Resurrection — The Bodily Resurrection of the Believer",
+   "speaker": "Alistair Begg",
+   "channel": "Ligonier Ministries"
+  },
+  {
+   "id": "SgbhDZRbgVA",
+   "title": "Man’s Last Day in God’s Court, Part 1",
+   "speaker": "John MacArthur",
+   "channel": "Grace to You"
+  }
+ ],
+ "verseUnits": {
+  "Acts 1:11": "verse-acts-1-11",
+  "1 Thessalonians 4:16–17": "verse-1-thessalonians-4-16-17",
+  "John 14:3": "verse-john-14-3",
+  "1 Corinthians 15:42–44": "verse-1-corinthians-15-42-44",
+  "John 5:28–29": "verse-john-5-28-29",
+  "1 Corinthians 15:52–53": "verse-1-corinthians-15-52-53",
+  "Philippians 3:21": "verse-philippians-3-21",
+  "Daniel 12:2": "verse-daniel-12-2",
+  "Acts 24:15": "verse-acts-24-15"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "num": 4,
+ "anchors": [
+  {
+   "ref": "Revelation 20:11–12",
+   "text": "I saw a great white throne and Him who sat on it, from whose face the earth and the sky fled away. There was found no place for them. I saw the dead, the great and the small, standing before the throne, and they opened books. Another book was opened, which is the book of life. The dead were judged out of the things which were written in the books, according to their works."
+  },
+  {
+   "ref": "Matthew 25:31–32",
+   "text": "“But when the Son of Man comes in His glory, and all the holy angels with Him, then He will sit on the throne of His glory. Before Him all the nations will be gathered, and He will separate them one from another, as a shepherd separates the sheep from the goats."
+  },
+  {
+   "ref": "Acts 17:31",
+   "text": "because He has appointed a day in which he will judge the world in righteousness by the man whom he has ordained; of which he has given assurance to all men, in that he has raised him from the dead.”"
+  },
+  {
+   "ref": "2 Corinthians 5:10",
+   "text": "For we must all be revealed before the judgement seat of Christ that each one may receive the things in the body according to what He has done, whether good or bad."
+  },
+  {
+   "ref": "Romans 8:1",
+   "text": "There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit."
+  },
+  {
+   "ref": "Matthew 12:36",
+   "text": "I tell you that every idle word that men speak, they will give account of it in the day of judgement."
+  },
+  {
+   "ref": "Ecclesiastes 12:14",
+   "text": "For God will bring every work into judgement, with every hidden thing, whether it is good, or whether it is evil."
+  },
+  {
+   "ref": "1 Corinthians 3:14–15",
+   "text": "If any man’s work remains which he built on it, he will receive a reward. If any man’s work is burnt, he will suffer loss, but he himself will be saved, but as through fire."
+  },
+  {
+   "ref": "John 5:24",
+   "text": "“Most certainly I tell you, he who hears my word and believes him who sent me has eternal life, and doesn’t come into judgement, but has passed out of death into life."
+  }
+ ],
+ "context": {
+  "csub": "The Day of Judgment",
+  "ctx": [
+   "This part stands where Scripture speaks of the last day as a court. God has appointed a day on which He will judge the world in righteousness by the Man He has ordained, and every person will stand before the judgment seat of Christ. Revelation 20 shows the great white throne and the books opened, and Matthew 25 shows the Son of Man separating the nations as a shepherd separates sheep from goats.",
+   "The church has always confessed a coming judgment. The creeds say that Christ will come to judge the living and the dead, and the confessions of the Reformation give the day its own full treatment. The Westminster Confession closes with the last judgment, and the Belgic Confession closes with the same article, written for the comfort of believers who were suffering unjust judgment from men.",
+   "Two errors press upon this part in particular. The first treats the judgment as a formality, as though God overlooked sin or judged by a loose standard. The second fills believers with terror at the day, as though their condemnation were still an open question. Scripture answers both. Every secret will be brought to light and judged in perfect proportion, and those who are in Christ face no condemnation, for their verdict has been rendered already at the cross."
+  ],
+  "intro": [
+   "Part 4 takes up the judgment that follows the resurrection. The dead are raised in order to stand before God, and this part asks who the Judge is, by what standard He judges, and how the day can hold both perfect justice for the wicked and no condemnation for those in Christ.",
+   "The material is drawn from the two teachers of the study as a whole. In Bible Doctrine, Wayne Grudem treats the final judgment as a fixed appointment in the plan of God, displays its purposes, and shows from Scripture that judgment is proportioned to light received and deeds done. In Heaven, Randy Alcorn presses the same truth from the side of reward, showing that what is done for Christ in this life is remembered and recompensed in the life to come.",
+   "The part is arranged in three sections. The Appointed Day considers the day itself and the Judge who sits upon the throne. The Basis of Judgment considers the standard of the day, deeds and secrets and words, and its perfect proportion. Believers at the Judgment considers the place of the justified on that day, evaluation and reward rather than condemnation."
+  ]
+ },
+ "articleKeys": [
+  "wcf",
+  "belgic",
+  "wsc"
+ ],
+ "videos": [
+  {
+   "id": "TzEYP627G_0",
+   "title": "The Final Judgment: Renewing Your Mind",
+   "speaker": "R.C. Sproul",
+   "channel": "Renewing Your Mind"
+  },
+  {
+   "id": "bbsLD3XickA",
+   "title": "Man’s Last Day in God’s Court, Part 2",
+   "speaker": "John MacArthur",
+   "channel": "Grace to You"
+  },
+  {
+   "id": "xim2gaAjFtg",
+   "title": "Will Christians who have been forgiven answer for their sins in judgment?",
+   "speaker": "Sinclair Ferguson",
+   "channel": "Ligonier Ministries"
+  }
+ ],
+ "verseUnits": {
+  "Revelation 20:11–12": "verse-revelation-20-11-12",
+  "Matthew 25:31–32": "verse-matthew-25-31-32",
+  "Acts 17:31": "verse-acts-17-31",
+  "2 Corinthians 5:10": "verse-2-corinthians-5-10",
+  "Romans 8:1": "verse-romans-8-1",
+  "Matthew 12:36": "verse-matthew-12-36",
+  "Ecclesiastes 12:14": "verse-ecclesiastes-12-14",
+  "1 Corinthians 3:14–15": "verse-1-corinthians-3-14-15",
+  "John 5:24": "verse-john-5-24"
+ }
+}

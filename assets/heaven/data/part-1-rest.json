@@ -1,0 +1,89 @@
+{
+ "num": 1,
+ "anchors": [
+  {
+   "ref": "Genesis 1:27",
+   "text": "God created man in His own image. In God’s image He created him; male and female He created them."
+  },
+  {
+   "ref": "Genesis 1:31",
+   "text": "God saw everything that He had made, and, behold, it was very good. There was evening and there was morning, a sixth day."
+  },
+  {
+   "ref": "Genesis 2:7",
+   "text": "The LORD God formed man from the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
+  },
+  {
+   "ref": "Genesis 2:17",
+   "text": "but you shall not eat of the tree of the knowledge of good and evil; for in the day that you eat of it, you will surely die.”"
+  },
+  {
+   "ref": "Genesis 3:19",
+   "text": "You will eat bread by the sweat of your face until you return to the ground, for you were taken out of it. For you are dust, and you shall return to dust.”"
+  },
+  {
+   "ref": "Romans 6:23",
+   "text": "For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord."
+  },
+  {
+   "ref": "Romans 5:12",
+   "text": "Therefore, as sin entered into the world through one man, and death through sin, so death passed to all men because all sinned."
+  },
+  {
+   "ref": "Genesis 3:15",
+   "text": "I will put hostility between you and the woman, and between your offspring and her offspring. He will bruise your head, and you will bruise his heel.”"
+  },
+  {
+   "ref": "1 Corinthians 15:22",
+   "text": "For as in Adam all die, so also in Christ all will be made alive."
+  }
+ ],
+ "context": {
+  "csub": "The Beginning",
+  "ctx": [
+   "This part stands at the opening of Scripture. Genesis tells of creation, of man made in the image of God, and of the fall into sin, and the whole Bible reads that account as the explanation of the present world. Death, judgment, and separation from God are not original to creation. They entered through Adam, and every doctrine that follows in this study traces back to that entrance.",
+   "The church has always read the beginning in this way. The early fathers confessed creation out of nothing and man made in the image of God, set in a good world and fallen by his own disobedience. The confessions of the Reformation state the same account with care, and they place it first. The Westminster Confession treats creation and the fall before it treats death and judgment, and the Belgic Confession treats the creation of man, his fall, and his recovery in the same order. This part follows that order, because the end of the story cannot be understood apart from its beginning.",
+   "Two errors press upon this part in particular. The first treats the body as a lesser part of man, as though the soul alone were his true self. The second treats death as natural, as though it belonged to the world God called very good. Scripture answers both at the beginning. The body is the good work of God, and death is an intruder, an enemy whose reign Christ came to end."
+  ],
+  "intro": [
+   "Part 1 lays the foundation for the whole study. Before Scripture speaks of death, heaven, judgment, and hell, it speaks of creation and the fall, and this part follows that order. It asks what man was made to be, what went wrong, and how God answered in promise, so that everything after it stands on ground already settled.",
+   "The material is drawn from the two teachers of the study as a whole. In Bible Doctrine, Wayne Grudem treats creation, the image of God, and the fall among the opening doctrines of the faith, gathered from the whole of Scripture. In Heaven, Randy Alcorn reads the Bible as one story in four movements: creation, fall, redemption, and restoration. This part takes its doctrinal frame from Grudem and its storyline from Alcorn.",
+   "The part is arranged in three sections. The Image of God considers man as body and soul together, made for fellowship with God in a good physical world. The Fall considers the disobedience of Adam and why death and separation exist. Redemptive History traces the arc of the whole Bible, from Eden to the world made new, and shows where each doctrine ahead stands within that arc."
+  ]
+ },
+ "articleKeys": [
+  "wcf",
+  "belgic"
+ ],
+ "videos": [
+  {
+   "id": "84wQVW_U-1Y",
+   "title": "The Dignity of God’s Image Bearers",
+   "speaker": "Stephen Nichols",
+   "channel": "Ligonier Ministries"
+  },
+  {
+   "id": "ORdgBx-smuk",
+   "title": "The Temptation and Fall: Themes from Genesis",
+   "speaker": "R.C. Sproul",
+   "channel": "Ligonier Ministries"
+  },
+  {
+   "id": "qBgeJKyxhvA",
+   "title": "The End in Sight",
+   "speaker": "Derek Thomas",
+   "channel": "Ligonier Ministries"
+  }
+ ],
+ "verseUnits": {
+  "Genesis 1:27": "verse-genesis-1-27",
+  "Genesis 1:31": "verse-genesis-1-31",
+  "Genesis 2:7": "verse-genesis-2-7",
+  "Genesis 2:17": "verse-genesis-2-17",
+  "Genesis 3:19": "verse-genesis-3-19",
+  "Romans 6:23": "verse-romans-6-23",
+  "Romans 5:12": "verse-romans-5-12",
+  "Genesis 3:15": "verse-genesis-3-15",
+  "1 Corinthians 15:22": "verse-1-corinthians-15-22"
+ }
+}

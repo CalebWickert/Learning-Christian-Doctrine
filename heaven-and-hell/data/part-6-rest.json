@@ -1,0 +1,89 @@
+{
+ "num": 6,
+ "anchors": [
+  {
+   "ref": "Isaiah 65:17",
+   "text": "“For, behold, I create new heavens and a new earth; and the former things will not be remembered, nor come into mind."
+  },
+  {
+   "ref": "2 Peter 3:13",
+   "text": "But, according to His promise, we look for new heavens and a new earth, in which righteousness dwells."
+  },
+  {
+   "ref": "Acts 3:21",
+   "text": "whom heaven must receive until the times of restoration of all things, which God spoke long ago by the mouth of His holy prophets."
+  },
+  {
+   "ref": "Revelation 21:1–4",
+   "text": "I saw a new heaven and a new earth, for the first heaven and the first earth have passed away, and the sea is no more. I saw the holy city, New Jerusalem, coming down out of heaven from God, prepared like a bride adorned for her husband. I heard a loud voice out of heaven saying, “Behold, God’s dwelling is with people; and He will dwell with them, and they will be His people, and God Himself will be with them as their God. He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away.”"
+  },
+  {
+   "ref": "Revelation 21:5",
+   "text": "He who sits on the throne said, “Behold, I am making all things new.” He said, “Write, for these words of God are faithful and true.”"
+  },
+  {
+   "ref": "Isaiah 25:8",
+   "text": "He has swallowed up death forever! The Lord GOD will wipe away tears from off all faces. He will take the reproach of His people away from off all the earth, for the LORD has spoken it."
+  },
+  {
+   "ref": "Romans 8:21",
+   "text": "that the creation itself also will be delivered from the bondage of decay into the liberty of the glory of the children of God."
+  },
+  {
+   "ref": "Luke 24:39",
+   "text": "See my hands and my feet, that it is truly me. Touch me and see, for a spirit doesn’t have flesh and bones, as you see that I have.”"
+  },
+  {
+   "ref": "Job 19:26–27",
+   "text": "After my skin is destroyed, then I will see God in my flesh, whom I, even I, will see on my side. My eyes will see, and not as a stranger. “My heart is consumed within me."
+  }
+ ],
+ "context": {
+  "csub": "The Renewed Earth",
+  "ctx": [
+   "This part stands at the end of Scripture, where the Bible closes as it opened, in a world made good and filled with the presence of God. Revelation 21 and 22 show a new heaven and a new earth, a garden city with a river and the tree of life, and Isaiah and Peter promise the same renewal long before John sees it. The end echoes the beginning, greater than the beginning, because the Lamb stands at its center.",
+   "The church has not always kept this picture in view. For long stretches the hope of heaven was spoken of as escape from the earth, and the earth itself was treated as a thing to be discarded. The confessions of the Reformation keep the biblical order, resurrection first and then the world made new, and the Heidelberg Catechism asks what comfort the article on the life everlasting gives and answers with perfect blessedness in a renewed creation.",
+   "One error presses upon this part in particular. It is the teaching, absorbed from Greek philosophy more than from Scripture, that the physical world is lesser and the spiritual alone is good, so that heaven must be a bodiless existence in an immaterial place. Scripture answers it at every point. God made matter and called it very good, the Son took flesh forever, and the promise is not abandonment but renewal."
+  ],
+  "intro": [
+   "Part 6 turns from judgment and hell to the everlasting home of the righteous. Parts 2 through 5 have followed the intermediate state, the resurrection, the judgment, and the sentence of the wicked. This part considers the final state of the redeemed: not escape from the earth, but the earth redeemed, with God dwelling among His people.",
+   "The material is drawn from the two teachers of the study as a whole, and here Randy Alcorn leads. Heaven is his long argument for the New Earth, drawn from the whole of Scripture: this creation purified and glorified, with deep continuity between the world that is and the world that will be. In Bible Doctrine, Wayne Grudem supplies the doctrinal frame, the promises of what will be gone forever and what will remain.",
+   "The part is arranged in three sections. Renewal, Not Abandonment considers the continuity between this earth and the next. Gone and Remaining considers what ends forever, death and sorrow and the curse, and what endures, freed from corruption. Not Disembodied answers the picture of a bodiless heaven and sets the embodied life of the world to come in its place."
+  ]
+ },
+ "articleKeys": [
+  "belgic",
+  "heidelberg"
+ ],
+ "videos": [
+  {
+   "id": "sBtcEstHutw",
+   "title": "The City With No Temple",
+   "speaker": "Voddie Baucham",
+   "channel": "Grace Family Baptist Church"
+  },
+  {
+   "id": "0ZjG7E_r0IM",
+   "title": "The Former Things Have Passed Away",
+   "speaker": "R.C. Sproul",
+   "channel": "Reformation Bible College"
+  },
+  {
+   "id": "uGEX6PZI2Ls",
+   "title": "The Truth about Heaven",
+   "speaker": "Randy Alcorn",
+   "channel": "Eternal Perspective Ministries"
+  }
+ ],
+ "verseUnits": {
+  "Isaiah 65:17": "verse-isaiah-65-17",
+  "2 Peter 3:13": "verse-2-peter-3-13",
+  "Acts 3:21": "verse-acts-3-21",
+  "Revelation 21:1–4": "verse-revelation-21-1-4",
+  "Revelation 21:5": "verse-revelation-21-5",
+  "Isaiah 25:8": "verse-isaiah-25-8",
+  "Romans 8:21": "verse-romans-8-21",
+  "Luke 24:39": "verse-luke-24-39",
+  "Job 19:26–27": "verse-job-19-26-27"
+ }
+}

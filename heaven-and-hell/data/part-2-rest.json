@@ -1,0 +1,90 @@
+{
+ "num": 2,
+ "anchors": [
+  {
+   "ref": "Luke 23:43",
+   "text": "Jesus said to him, “Assuredly I tell you, today you will be with me in Paradise.”"
+  },
+  {
+   "ref": "Philippians 1:23",
+   "text": "But I am hard pressed between the two, having the desire to depart and be with Christ, which is far better."
+  },
+  {
+   "ref": "Ecclesiastes 12:7",
+   "text": "and the dust returns to the earth as it was, and the spirit returns to God who gave it."
+  },
+  {
+   "ref": "2 Corinthians 5:8",
+   "text": "We are courageous, I say, and are willing rather to be absent from the body and to be at home with the Lord."
+  },
+  {
+   "ref": "Luke 16:22–23",
+   "text": "The beggar died, and he was carried away by the angels to Abraham’s bosom. The rich man also died and was buried. In Hades, he lifted up his eyes, being in torment, and saw Abraham far off, and Lazarus at his bosom."
+  },
+  {
+   "ref": "Revelation 6:9–10",
+   "text": "When He opened the fifth seal, I saw underneath the altar the souls of those who had been killed for the Word of God, and for the testimony of the Lamb which they had. They cried with a loud voice, saying, “How long, Master, the holy and true, until you judge and avenge our blood on those who dwell on the earth?”"
+  },
+  {
+   "ref": "Hebrews 9:27",
+   "text": "Inasmuch as it is appointed for men to die once, and after this, judgement,"
+  },
+  {
+   "ref": "Luke 16:26",
+   "text": "Besides all this, between us and you there is a great gulf fixed, that those who want to pass from here to you are not able, and that no one may cross over from there to us.’"
+  },
+  {
+   "ref": "2 Corinthians 6:2",
+   "text": "For He says, “At an acceptable time I listened to you. In a day of salvation I helped you.” Behold, now is the acceptable time. Behold, now is the day of salvation."
+  }
+ ],
+ "context": {
+  "csub": "The State of the Dead",
+  "ctx": [
+   "This part stands where Scripture speaks of death and of what follows it at once. The Bible does not leave the state of the dead vague. The soul of the believer departs to be with Christ, and the soul of the unbeliever enters torment, while the body of each rests in the grave until the resurrection. Luke 16, the promise to the thief on the cross, and the words of Paul in Philippians 1 and 2 Corinthians 5 are the chief witnesses, and this part reads them together.",
+   "The church has confessed this teaching from the beginning. The early church buried its dead in hope and spoke of the departed as alive with Christ, and the confessions of the Reformation state the matter with care. The Westminster Confession gives the state of men after death its own chapter, and the Westminster Shorter Catechism asks what becomes of the souls of believers at their death and answers that they are made perfect in holiness and pass immediately into glory.",
+   "Two errors press upon this part in particular. Soul sleep teaches that the soul lies unconscious until the resurrection, and purgatory teaches that believers are cleansed by suffering after death before they enter glory. Scripture answers both. The dead in Christ are awake and with Him, and the blood of Christ cleanses His people fully in this life, so that nothing remains to be purged after death."
+  ],
+  "intro": [
+   "Part 2 follows the believer and the unbeliever through death itself. Part 1 settled that death is an intruder, the wages of sin and no part of the world God called very good. This part asks what death does, where the dead are now, and what may and may not be said about them, so that the resurrection and the judgment that follow in this study are not mistaken for the whole story.",
+   "The material is drawn from the two teachers of the study as a whole. In Bible Doctrine, Wayne Grudem treats death and the intermediate state, gathering what Scripture says and warning where Scripture is restrained. In Heaven, Randy Alcorn gives the intermediate state its name in this study, the Present Heaven, and argues that it is a real place where Christ is present bodily and the departed saints live consciously with Him.",
+   "The part is arranged in three sections. At Death considers what happens when a person dies, to the soul and to the body, for believer and unbeliever alike. The Present Heaven considers the dwelling of believers with Christ now, real and joyful and yet not final. No Second Chances answers soul sleep and purgatory and states that a person’s state is settled in this life."
+  ]
+ },
+ "articleKeys": [
+  "wcf",
+  "wsc",
+  "helvetic"
+ ],
+ "videos": [
+  {
+   "id": "VHtH3Gd41OI",
+   "title": "“Never See Death” — Part One",
+   "speaker": "Alistair Begg",
+   "channel": "Truth For Life"
+  },
+  {
+   "id": "asY-zd9bQoM",
+   "title": "Since heaven is perfect, why do we need the new heavens and new earth?",
+   "speaker": "R.C. Sproul",
+   "channel": "Ligonier Ministries"
+  },
+  {
+   "id": "ai-giNdUr-A",
+   "title": "Does My Soul Sleep After Death?",
+   "speaker": "John Piper",
+   "channel": "Desiring God"
+  }
+ ],
+ "verseUnits": {
+  "Luke 23:43": "verse-luke-23-43",
+  "Philippians 1:23": "verse-philippians-1-23",
+  "Ecclesiastes 12:7": "verse-ecclesiastes-12-7",
+  "2 Corinthians 5:8": "verse-2-corinthians-5-8",
+  "Luke 16:22–23": "verse-luke-16-22-23",
+  "Revelation 6:9–10": "verse-revelation-6-9-10",
+  "Hebrews 9:27": "verse-hebrews-9-27",
+  "Luke 16:26": "verse-luke-16-26",
+  "2 Corinthians 6:2": "verse-2-corinthians-6-2"
+ }
+}

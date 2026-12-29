@@ -1,0 +1,90 @@
+{
+ "num": 5,
+ "anchors": [
+  {
+   "ref": "Matthew 25:41",
+   "text": "Then He will say also to those on the left hand, ‘Depart from me, you cursed, into the eternal fire which is prepared for the devil and his angels;"
+  },
+  {
+   "ref": "Matthew 25:46",
+   "text": "These will go away into eternal punishment, but the righteous into eternal life.”"
+  },
+  {
+   "ref": "Revelation 14:11",
+   "text": "The smoke of their torment goes up forever and ever. They have no rest day and night, those who worship the beast and his image, and whoever receives the mark of his name."
+  },
+  {
+   "ref": "Mark 9:48",
+   "text": "‘where their worm doesn’t die, and the fire is not quenched.’"
+  },
+  {
+   "ref": "2 Thessalonians 1:9",
+   "text": "who will pay the penalty: eternal destruction from the face of the Lord and from the glory of His might,"
+  },
+  {
+   "ref": "Revelation 20:10",
+   "text": "The devil who deceived them was thrown into the lake of fire and sulphur, where the beast and the false prophet are also. They will be tormented day and night forever and ever."
+  },
+  {
+   "ref": "Revelation 20:14–15",
+   "text": "Death and Hades were thrown into the lake of fire. This is the second death, the lake of fire. If anyone was not found written in the book of life, he was cast into the lake of fire."
+  },
+  {
+   "ref": "Ezekiel 33:11",
+   "text": "Tell them, ‘“As I live,” says the Lord GOD, “I have no pleasure in the death of the wicked, but that the wicked turn from his way and live. Turn, turn from your evil ways! For why will you die, house of Israel?”’"
+  },
+  {
+   "ref": "Isaiah 59:2",
+   "text": "But your iniquities have separated you and your God, and your sins have hidden His face from you, so that He will not hear."
+  }
+ ],
+ "context": {
+  "csub": "The Doctrine of Hell",
+  "ctx": [
+   "This part stands on the words of the Lord Jesus Himself. No one in Scripture speaks of hell more often or more plainly than Christ, who warned of Gehenna, of the outer darkness, and of the eternal fire prepared for the devil and his angels. Matthew 25 sets the sentence and the life side by side in a single verse, and Revelation closes the canon with the lake of fire and the second death.",
+   "The church has confessed this doctrine in every century, however unwelcome it has been in each. The early church taught a conscious punishment awaiting the wicked, and the confessions of the Reformation state it without softening. The Westminster Confession treats the punishment of sin in this world and the world to come, and the Belgic Confession ends its account of the last judgment with the same sentence Scripture gives.",
+   "Two errors press upon this part in particular. Annihilationism teaches that the wicked are destroyed out of existence after judgment rather than punished forever, and universalism teaches that all will at last be saved. Scripture answers both from the mouth of Christ. The punishment and the life stand in parallel and share one duration, and the gulf fixed at death is crossed by no one."
+  ],
+  "intro": [
+   "Part 5 takes up the hardest doctrine in this study. The judgment of Part 4 issues in two everlasting outcomes, and this part considers the outcome of the wicked: what hell is, how long it lasts, and how it can be just. The part is written to be believed with tears, not relished, and to send the reader back to Christ, who bore judgment in the place of sinners.",
+   "The material is drawn from the two teachers of the study as a whole. In Bible Doctrine, Wayne Grudem builds the case from the plain statements of Scripture, answers the standing objections, and insists that the doctrine reveals the holiness of God and the horror of sin. In Heaven, Randy Alcorn treats hell as the necessary counterpart of the book, separation from God and from every good that flows from His presence.",
+   "The part is arranged in three sections. Eternal Punishment states the doctrine itself, conscious and everlasting and just. Objections Answered takes up proportion, annihilationism, and universalism in turn. Separation from God considers what hell is at its core, the loss of the presence of God, and what that loss means for the character of God and the choices of men."
+  ]
+ },
+ "articleKeys": [
+  "wcf",
+  "helvetic",
+  "belgic"
+ ],
+ "videos": [
+  {
+   "id": "AVzbh_dLq3s",
+   "title": "The Truth About Hell",
+   "speaker": "John MacArthur",
+   "channel": "Grace to You"
+  },
+  {
+   "id": "YsW3_5whBiY",
+   "title": "The Echo and the Insufficiency of Hell",
+   "speaker": "John Piper",
+   "channel": "Desiring God"
+  },
+  {
+   "id": "ccw7rUEefCs",
+   "title": "The Reality of Hell: Things Unseen",
+   "speaker": "Sinclair Ferguson",
+   "channel": "Ligonier Ministries"
+  }
+ ],
+ "verseUnits": {
+  "Matthew 25:41": "verse-matthew-25-41",
+  "Matthew 25:46": "verse-matthew-25-46",
+  "Revelation 14:11": "verse-revelation-14-11",
+  "Mark 9:48": "verse-mark-9-48",
+  "2 Thessalonians 1:9": "verse-2-thessalonians-1-9",
+  "Revelation 20:10": "verse-revelation-20-10",
+  "Revelation 20:14–15": "verse-revelation-20-14-15",
+  "Ezekiel 33:11": "verse-ezekiel-33-11",
+  "Isaiah 59:2": "verse-isaiah-59-2"
+ }
+}
