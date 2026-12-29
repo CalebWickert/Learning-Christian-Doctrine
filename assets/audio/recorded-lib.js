@@ -36,7 +36,7 @@
    tears the session down. */
 (function () {
   "use strict";
-  var LCD_AUDIO_CDN = "https://cdn.jsdelivr.net/gh/CalebWickert/learning-christian-doctrine@audio/";
+  var LCD_AUDIO_CDN = "https://cdn.jsdelivr.net/gh/CalebWickert/Learning-Christian-Doctrine@audio/";
   window.LCD_AUDIO_CDN = LCD_AUDIO_CDN;
   window.LCD_AUDIO_BASE = LCD_AUDIO_CDN;
   /* Four sermons were too large for jsDelivr to serve from
