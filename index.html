@@ -1909,6 +1909,13 @@
       .fa-times { flex: 0 0 auto; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       main.fa-pad { padding-bottom: calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 28px + 76px); }
       main.fa-pad.with-listen { padding-bottom: calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + var(--listen-h) + 36px + 76px); }
+      /* Bible view selection dock (Dec 29, 2026): while a selection
+         stands in the Bible view, the reading area gains the
+         selection bar's height at its foot, so the chapter's last
+         lines scroll fully clear of the docked bar. The class is
+         added and removed by the selection code, for the Bible
+         view only. */
+      main.sel-pad { padding-bottom: calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 28px + 64px); }
 </style>
 <style>
       /* ============================================================

@@ -9097,6 +9097,35 @@
         }
         applyHighlightMarks();
       }
+      /* Bible view only (Caleb, Dec 29, 2026: "the select box
+         needs to be down"): the follow-along layout leaves an
+         inline bottom on the bar, raised by the play bar's
+         height, and nothing outside the follow-along views
+         clears it, so in the Bible view the bar stood a play
+         bar's height too high, floating in the middle of the
+         chapter with text running beneath it. On open, dock it:
+         above any player actually standing, and otherwise clear
+         the inline offset so the stylesheet's dock, fixed just
+         above the bottom navigation, governs. The reading area
+         also gains the bar's height at its foot while the
+         selection stands (main.sel-pad), so the chapter's last
+         lines scroll fully clear of the bar. */
+      function dockBibleSelBar() {
+        var bar = el("selBar");
+        if (!bar) return;
+        var nav = document.querySelector(".bottomnav");
+        var navH = nav ? nav.offsetHeight : 64;
+        var base = navH;
+        var fb = el("faBar");
+        var fbH = (fb && fb.classList.contains("show") && fb.offsetHeight > 0) ? fb.offsetHeight : 0;
+        if (fbH) base = navH + fbH;
+        var dl = el("docListen");
+        if (dl && dl.classList.contains("show") && dl.offsetHeight > 0) base = Math.max(base, dl.offsetHeight + fbH);
+        if (base > navH) bar.style.bottom = base + "px";
+        else bar.style.bottom = "";
+        var m = el("mainEl");
+        if (m) m.classList.add("sel-pad");
+      }
       function openSelSheet(sel, elm) {
         /* The bar rises. Nothing about the selected text is copied
            into it: the reader sees their selection marked in the
@@ -9108,6 +9137,7 @@
         applySelMarks();
         syncSelBar();
         el("selBar").classList.add("open");
+        if (currentViewName === "bible") dockBibleSelBar();
       }
       function syncSelBar() {
         if (!currentSel) return;
@@ -9126,6 +9156,13 @@
         selState = null;
         selEntries = [];
         currentSel = null;
+        /* The Bible dock's foot room goes with the bar, and a
+           Bible-set inline offset never leaks into another view
+           (showView calls this before the view name changes, so
+           the Bible check still names the view being left). */
+        var m = el("mainEl");
+        if (m) m.classList.remove("sel-pad");
+        if (currentViewName === "bible") el("selBar").style.bottom = "";
       }
       el("selClose").addEventListener("click", hideSelBar);
       el("selHighlight").addEventListener("click", function () {
