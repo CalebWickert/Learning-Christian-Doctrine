@@ -630,7 +630,7 @@
   position: sticky; top: 0; background: var(--bg); z-index: 5;
   margin: 4px -4px 18px; padding: 0 4px; }
 .tab { flex: 1 1 0; padding: 12px 4px; min-height: 48px; text-align: center;
-  color: var(--muted); font-weight: 600; font-size: 0.98rem; white-space: nowrap;
+  color: var(--muted); font-weight: 600; font-size: 1rem; white-space: nowrap;
   border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .tab.on { color: var(--gold); border-bottom-color: var(--gold); }
 .pane { display: none; }
@@ -753,13 +753,9 @@
         <div class="tabs" role="tablist" aria-label="Sermon views">
           <button class="tab on" data-smtab="reading" role="tab">Reading</button>
           <button class="tab" data-smtab="breakdown" role="tab">Breakdown</button>
-          <button class="tab" data-smtab="context" role="tab">Context</button>
-          <button class="tab" data-smtab="sources" role="tab">Sources</button>
         </div>
-        <div class="pane prose" id="serm-pane-context"></div>
         <div class="pane prose active" id="serm-pane-reading"></div>
         <div class="pane" id="serm-pane-breakdown"></div>
-        <div class="pane" id="serm-pane-sources"></div>
         <nav class="sec-nav" id="sermNav" aria-label="Sermon navigation"></nav>
         <div class="end-spacer" aria-hidden="true"></div>
       </div>
@@ -3054,7 +3050,7 @@ function prefetchNextSermon(slug) {
   if (i < 0 || i >= shown.length - 1) return;
   var next = shown[i + 1];
   loadSermonText(next, function () {});
-  loadSermonBreakdown(next, function () { loadSermonRest(next, function () {}); });
+  loadSermonBreakdown(next, function () {});
 }
 var sermonCurrentSlug = null;
 var sermonCurrentTitle = "";
@@ -3068,7 +3064,7 @@ function loadSermonText(slug, cb) {
 }
 function setSermonTabVisual(name) {
   document.querySelectorAll("[data-smtab]").forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-smtab") === name); });
-  ["context", "reading", "breakdown", "sources"].forEach(function (n) {
+  ["reading", "breakdown"].forEach(function (n) {
     el("serm-pane-" + n).classList.toggle("active", n === name);
   });
 }
@@ -3111,15 +3107,6 @@ function openSermonDoc(slug) {
   makeCopyable(ledeEl, " \u2014 " + meta.title + ", " + meta.preacher);
   var cite = " \u2014 " + meta.title + ", " + meta.preacher;
 
-  /* Batch 3 (background, after the Breakdown stands): Context and
-     Sources. Their panes stand empty in place until the batch lands,
-     so nothing shifts when they fill. */
-  var ctx = el("serm-pane-context");
-  ctx.innerHTML = "";
-  var ctxB = sermonBlock("sermon-" + slug + "-context", "context", meta.title + " \u00B7 Context");
-  ctx.appendChild(ctxB.blk);
-  var rs = el("serm-pane-sources");
-  rs.innerHTML = "";
 
   /* Batch 2 (right behind the Reading): the Breakdown. Its block
      stands in place from the open and fills when the batch lands. */
@@ -3215,30 +3202,6 @@ function openSermonDoc(slug) {
     invalidateBlocks();
     preloadDurations();
     paintProgress();
-    /* Batch 3 follows the Breakdown, in the background. */
-    loadSermonRest(slug, function (rest) {
-      if (sermonCurrentSlug !== slug || !rest) return;
-      ((rest && rest.context) || []).forEach(function (tx) {
-        var p = document.createElement("p");
-        p.textContent = tx;
-        ctxB.text.appendChild(p);
-      });
-      makeCopyable(ctxB.text, cite);
-      rs.appendChild(resNote("Links are available for different resources related to this document."));
-      var topicName = sermonTopicName(meta);
-      var srcGroups = document.createElement("div");
-      srcGroups.className = "src-groups";
-      srcGroups.appendChild(resSourceGroup("Books", [
-        resSourceCard(meta.title, meta.preacher, "Available at Amazon", topicName, amazonSearch(meta.title, meta.preacher))
-      ]));
-      srcGroups.appendChild(resSourceGroup("Articles", [
-        resSourceCard(rest.srcLabel, meta.preacher, readAtLabel(rest.srcUrl), topicName, rest.srcUrl)
-      ]));
-      rs.appendChild(srcGroups);
-      invalidateBlocks();
-      preloadDurations();
-      paintProgress();
-    });
   });
 
   /* The in-flow previous/next row at the foot of the sermon's
