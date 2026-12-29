@@ -324,8 +324,45 @@
       }
       .src-card .pill-outline { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
       .src-card .sc-main .pill { margin-top: auto; }
+      .src-card .sc-main .pill ~ .pill { margin-top: 9px; }
       .src-card .pill-topic { background: var(--card-3); color: var(--gold); border: 1px solid transparent; }
       .src-card.wide { width: 272px; }
+      .src-card .sc-main .pill ~ .pill { margin-top: 9px; }
+      /* Article card, the mirrored form: the gold ARTICLE eyebrow, the
+         title, the source line, and at the foot the filled topic pill
+         beside the gold read link, which carries the link wording the
+         article already has (Read at ..., Listen at ...). The card is a
+         flex column and the foot takes the auto margin, so the foot
+         stands at the card's bottom inside it, on every card. */
+      .src-card.art { display: flex; flex-direction: column; }
+      .src-card .sc-eyebrow { color: var(--gold); font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.14em; text-transform: uppercase; padding-right: 32px; }
+      .src-card.art .r-title { flex: 0 0 auto; font-size: 1rem; margin-top: 7px; }
+      .src-card .sc-link { color: var(--gold); font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+      .src-card .sc-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+        margin-top: auto; padding-top: 12px; }
+      .src-card .sc-foot .pill { margin: 0; }
+      /* Video card, the mirrored form: the thumbnail across the top in
+         its own frame at 16/9, the gold play button centred on it and
+         the dark platform pill at its lower left; then the title, the
+         channel line, and at the foot the filled topic pill beside the
+         filled watch pill. The card is a flex column: no element in it
+         takes the card's full height after a sibling, which is what
+         pushed the channel line and the pills below the card when the
+         book card's pinning geometry met the thumbnail. */
+      .src-card.vid { display: flex; flex-direction: column; }
+      .src-card.vid .sc-thumb { position: relative; display: block; border-radius: 8px;
+        overflow: hidden; background: var(--card-3); flex: 0 0 auto; }
+      .src-card.vid .sc-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .src-card.vid .sc-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--gold-ink);
+        display: flex; align-items: center; justify-content: center; font-size: 0.95rem; padding-left: 3px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38); }
+      .src-card.vid .sc-plat { position: absolute; left: 8px; bottom: 8px; background: rgba(8, 8, 12, 0.8);
+        color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); font-size: 0.7rem; font-weight: 700;
+        line-height: 1.3; padding: 2px 8px; border-radius: 999px; }
+      .src-card.vid .r-title { flex: 0 0 auto; margin-top: 10px; }
+      .src-card .pill-watch { background: var(--card-3); color: var(--gold); border: 1px solid transparent; }
 
       /* ---------- filter ----------
          A tall card in the dropdown form: the small caps label
@@ -2170,16 +2207,54 @@ function parasHTML(paras, cls) {
    the gold chevron centred on the card's right edge. A text read
    online stands under Articles; a book stands under Books in
    whatever edition it is offered. */
-function srcCardHTML(item) {
-  var inner = (item.thumb ? '<img class="thumb" src="' + item.thumb + '" alt="" />' : '') +
-    '<span class="sc-top">' +
-    (item.cover ? '<img class="cover" src="' + item.cover + '" alt="Cover of ' + esc(item.title) + '" />' : '') +
-    '<span class="sc-main"><span class="r-title">' + esc(item.title) + '</span>' +
-    (item.author ? '<span class="r-author">' + esc(item.author) + '</span>' : '') +
-    (item.pill ? '<span class="pill pill-outline">' + esc(item.pill) + '</span>' : '') +
-    (item.topic ? '<span class="pill pill-topic">' + esc(item.topic) + '</span>' : '') +
-    '</span></span><span class="sc-chev" aria-hidden="true">&#8250;</span>';
-  var cls = "src-card has-chev" + (item.thumb ? " wide" : "");
+/* One renderer per kind, mirroring the three reference cards:
+   a book card (cover at the left, title, author, the outlined
+   availability pill pinned to the bottom with the filled topic
+   pill beneath it, the gold chevron at the right), an article card
+   (the gold ARTICLE eyebrow, title, source line, and at the foot
+   the topic pill beside the gold read link), and a video card
+   (the thumbnail in its frame with the play button and the
+   platform pill, title, channel line, and at the foot the topic
+   pill beside the filled watch pill). */
+function srcPlat(pill) {
+  var m = String(pill || "").match(/^(?:Watch on|Watch at|Listen at|Available at)\s+(.+)$/);
+  if (m) return m[1];
+  if (String(pill || "") === "Listen online") return "Online";
+  return "";
+}
+function srcTopicPill(item) {
+  return item.topic ? '<span class="pill pill-topic">' + esc(item.topic) + '</span>' : '';
+}
+function srcCardHTML(item, kind) {
+  var inner, cls;
+  if (kind === "Videos") {
+    var plat = srcPlat(item.pill);
+    var chan = [item.author ? esc(item.author) : "", plat ? esc(plat) : ""].filter(function (x) { return !!x; }).join(" &middot; ");
+    inner = (item.thumb ? '<span class="sc-thumb"><img src="' + item.thumb + '" alt="" />' +
+      '<span class="sc-play" aria-hidden="true">&#9654;</span>' +
+      (plat ? '<span class="sc-plat">' + esc(plat) + '</span>' : '') + '</span>' : '') +
+      '<span class="r-title">' + esc(item.title) + '</span>' +
+      (chan ? '<span class="r-author">' + chan + '</span>' : '') +
+      '<span class="sc-foot">' + srcTopicPill(item) +
+      (item.pill ? '<span class="pill pill-watch">' + esc(item.pill) + '</span>' : '') + '</span>';
+    cls = "src-card vid" + (item.thumb ? " wide" : "");
+  } else if (kind === "Articles") {
+    inner = '<span class="sc-eyebrow">Article</span>' +
+      '<span class="r-title">' + esc(item.title) + '</span>' +
+      (item.author ? '<span class="r-author">' + esc(item.author) + '</span>' : '') +
+      '<span class="sc-foot">' + srcTopicPill(item) +
+      (item.pill ? '<span class="sc-link">' + esc(item.pill) + ' &#8250;</span>' : '') + '</span>';
+    cls = "src-card art";
+  } else {
+    inner = '<span class="sc-top">' +
+      (item.cover ? '<img class="cover" src="' + item.cover + '" alt="Cover of ' + esc(item.title) + '" />' : '') +
+      '<span class="sc-main"><span class="r-title">' + esc(item.title) + '</span>' +
+      (item.author ? '<span class="r-author">' + esc(item.author) + '</span>' : '') +
+      (item.pill ? '<span class="pill pill-outline">' + esc(item.pill) + '</span>' : '') +
+      (item.topic ? '<span class="pill pill-topic">' + esc(item.topic) + '</span>' : '') +
+      '</span></span><span class="sc-chev" aria-hidden="true">&#8250;</span>';
+    cls = "src-card bk has-chev";
+  }
   if (item.url) return '<a class="' + cls + '" href="' + item.url + '" target="_blank" rel="noopener">' + inner + '</a>';
   return '<div class="' + cls + '">' + inner + '</div>';
 }
@@ -2189,7 +2264,7 @@ function sourcesHTML(groups) {
     var items = groups[g];
     if (!items || !items.length) return;
     out += '<div class="src-group" data-drop><button class="src-head" aria-expanded="false"><span class="grow"><span class="g-title">' + g + '</span></span><span class="chev" aria-hidden="true">&#8250;</span></button>' +
-      '<div class="src-body"><div class="hscroll">' + items.map(srcCardHTML).join("") + '</div></div></div>';
+      '<div class="src-body"><div class="hscroll">' + items.map(function (it) { return srcCardHTML(it, g); }).join("") + '</div></div></div>';
   });
   return out + '</div>';
 }
