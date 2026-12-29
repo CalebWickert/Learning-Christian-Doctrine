@@ -1068,6 +1068,29 @@
         showViewForCardFit(name);
         window.requestAnimationFrame(function () { fitCardText(document); });
       };
+      /* ---- One step ahead (Caleb, Dec 29, 10:13 CST): the first time
+         any Studies view opens, the study entry pages load behind it
+         (the five library frames and their light first files), so a
+         study tapped next opens warm instead of waiting on a fresh
+         load. What is on screen still loads first; this fires only
+         after the view stands. ---- */
+      var __lcdStudiesWarmed = false;
+      var showViewForWarm = showView;
+      showView = function (name) {
+        showViewForWarm(name);
+        if (__lcdStudiesWarmed || NAV_FOR[name] !== "studies") return;
+        __lcdStudiesWarmed = true;
+        var warm = [
+          "assets/confessions/index.html", "assets/confessions/assets/light-index.js",
+          "assets/heaven/index.html",
+          "assets/heresy/index.html",
+          "assets/sermons/index.html", "assets/sermons/assets/sermon-catalog.js",
+          "assets/fathers/index.html"
+        ];
+        warm.forEach(function (u) {
+          try { var x = new XMLHttpRequest(); x.open("GET", u, true); x.send(null); } catch (e) { /* warming is best-effort */ }
+        });
+      };
       if (window.MutationObserver) {
         var cardFitObserver = new MutationObserver(function (muts) {
           for (var i = 0; i < muts.length; i++) {
