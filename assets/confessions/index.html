@@ -1039,7 +1039,7 @@ var BIBLE_BOOKS = CORE.BIBLE_BOOKS || [];
 var BIBLE_ABBR = CORE.BIBLE_ABBR || {};
 var BIBLE_EXTRA_ALIASES = CORE.BIBLE_EXTRA_ALIASES || {};
 var AUDIO_BASE = "https://cdn.jsdelivr.net/gh/CalebWickert/Learning-Christian-Doctrine@audio/";
-var DOCTRINE = "https://burningwickministries.org/learning-christian-doctrine/";
+var DOCTRINE = "https://burningwickministries.org/Learning-Christian-Doctrine/";
 /* ================= per-document batch loading =================
    Restructured Dec 29, 2026 on Caleb's partial-loading direction:
    everything for a document is still set to load, in batches in
@@ -1651,9 +1651,10 @@ function recPath(unit) {
 fetch(DOCTRINE + "assets/audio/recorded.json", { cache: "no-cache" })
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (j) {
-    if (j && j.recorded) {
-      Object.keys(j.recorded).forEach(function (k) {
-        var rec = j.recorded[k];
+    var map = (j && (j.recorded || j)) || null;
+    if (map) {
+      Object.keys(map).forEach(function (k) {
+        var rec = map[k];
         var rel = typeof rec === "string" ? rec : (rec && rec.samuel);
         if (rel) RECORDED_MAP[k] = rel;
       });
