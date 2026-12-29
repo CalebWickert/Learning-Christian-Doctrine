@@ -139,6 +139,8 @@ h1.page{margin:0 0 6px;font-size:1.65rem;line-height:1.18}
 .sec-box-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:nowrap;margin-bottom:0}
 .sec-title-stack{flex:1 1 auto;min-width:0}
 .sec-num{display:block;font-size:1rem;font-weight:700;color:var(--text);line-height:1.3}
+.sec-title-btn{flex:1 1 auto;min-width:0;text-align:left;padding:0;min-height:0;display:block;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
+.sec-title-btn:hover .sec-num,.sec-title-btn:focus-visible .sec-num{color:var(--gold)}
 .sec-sub2{display:block;font-size:.95rem;font-weight:400;color:var(--body);line-height:1.5;margin-top:2px}
 .sec-divider{border:0;border-top:1px solid var(--line);margin:12px 0 14px}
 .sec-box p{margin:0 0 12px;color:var(--body)}
@@ -635,9 +637,13 @@ function renderUnit(){
   setUnitPlayContext();
   afterRender();
 }
-function secBoxHTML(title, sub, innerHTML){
-  return '<div class="sec-box"><div class="sec-box-head"><span class="sec-title-stack"><span class="sec-num">' + esc(title) + '</span>' +
-    (sub ? '<span class="sec-sub2">' + esc(sub) + '</span>' : '') + '</span></div><hr class="sec-divider" />' + innerHTML + '</div>';
+function secBoxHTML(title, sub, innerHTML, bdCi){
+  var stack = '<span class="sec-num">' + esc(title) + '</span>' +
+    (sub ? '<span class="sec-sub2">' + esc(sub) + '</span>' : '');
+  var head = (bdCi != null)
+    ? '<button class="sec-title-btn" data-goto-bd="' + bdCi + '" aria-label="Open the breakdown of ' + esc(title) + '">' + stack + '</button>'
+    : '<span class="sec-title-stack">' + stack + '</span>';
+  return '<div class="sec-box"><div class="sec-box-head">' + head + '</div><hr class="sec-divider" />' + innerHTML + '</div>';
 }
 
 /* ================= book and chapter level =================
@@ -863,8 +869,8 @@ function renderGroup(){
   var readBoxes = "", bdBoxes = "";
   for (var ci = g.start; ci <= g.end; ci++){
     var c = part.chapters[ci];
-    readBoxes += '<div id="grp-chap-' + ci + '">' + secBoxHTML(c.h, null, c.p.map(function(p){ return '<p class="sel-p">' + esc(p) + '</p>'; }).join("")) + '</div>';
-    bdBoxes += secBoxHTML(c.h, null, (c.b && c.b.length) ? c.b.map(function(t){ return '<p class="sel-p">' + esc(t) + '</p>'; }).join("") : "");
+    readBoxes += '<div id="grp-chap-' + ci + '">' + secBoxHTML(c.h, null, c.p.map(function(p){ return '<p class="sel-p">' + esc(p) + '</p>'; }).join(""), ci) + '</div>';
+    bdBoxes += '<div id="grp-bd-' + ci + '">' + secBoxHTML(c.h, null, (c.b && c.b.length) ? c.b.map(function(t){ return '<p class="sel-p">' + esc(t) + '</p>'; }).join("") : "") + '</div>';
   }
   var h = bannerHTML()
     + back
@@ -888,9 +894,20 @@ function renderGroup(){
   mainEl.querySelectorAll("[data-groupgo]").forEach(function(b){
     b.addEventListener("click", function(){ openGroup(e, nav.groupFrom, nav.groupTo, parseInt(b.getAttribute("data-groupgo"), 10)); window.scrollTo(0,0); });
   });
+  mainEl.querySelectorAll("[data-goto-bd]").forEach(function(b){
+    b.addEventListener("click", function(){ goGroupBreakdown(parseInt(b.getAttribute("data-goto-bd"), 10)); });
+  });
   bindPocGroupFilter(e);
   setPlayContext(label, []);
   afterRender();
+}
+function goGroupBreakdown(ci){
+  /* A chapter box's title opens its breakdown (Caleb, Dec 29,
+     2026): the Breakdown tab, standing at that chapter's
+     breakdown box. Mirrors the Confessions goBreakdown. */
+  activateTab("breakdown");
+  var t = document.getElementById("grp-bd-" + ci);
+  if (t) setTimeout(function(){ t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 30);
 }
 function bindPocGroupFilter(e){
   var box = document.getElementById("pocGroupFilter");
