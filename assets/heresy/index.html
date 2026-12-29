@@ -123,6 +123,22 @@
   .sc-pill { margin-top: 9px; display: inline-block; border: 1px solid var(--gold); border-radius: 999px; padding: 4px 11px; font-size: .76rem; line-height: 1.35; font-weight: 700; color: var(--gold); }
   .sc-main .sc-pill { margin-top: auto; }
   .sc-pill.sc-topic { background: var(--surface); border-color: transparent; }
+  .sc-main .sc-pill ~ .sc-pill { margin-top: 9px; }
+  /* Article card, the mirrored form: the gold ARTICLE eyebrow, the
+     title, the source line, and at the foot the filled topic pill
+     beside the gold read link carrying the wording the card already
+     has. The card is a flex column and the foot takes the auto
+     margin, so the foot stands at the card's bottom inside it. A
+     video card (none stand in this study's data) takes the same
+     column with the filled watch pill in its foot. */
+  .src-card.art, .src-card.vid { display: flex; flex-direction: column; }
+  .sc-eyebrow { color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-right: 32px; }
+  .src-card.art .sc-title, .src-card.vid .sc-title { flex: 0 0 auto; }
+  .src-card.art .sc-title { font-size: 1rem; margin-top: 7px; }
+  .sc-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
+  .sc-foot .sc-pill { margin: 0; }
+  .sc-link { color: var(--gold); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+  .sc-pill.sc-watch { background: var(--surface); border-color: transparent; }
   .sc-chev { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); }
   .src-note { margin: 12px 0 0; font-size: .95rem; line-height: 1.55; color: var(--body); }
 
@@ -523,21 +539,42 @@ el("selClose").addEventListener("click", function () { clearSelection(); });
 /* ---------- sources: the settled form ---------- */
 var SOURCE_GROUPS = ["Books", "Articles", "Videos"];
 function sourceCardEl(card) {
-  var cover = card.group === "Books" ? bookCover(card.title) : null;
   var inner = "";
-  if (cover) inner += '<img class="cover" src="' + esc(cover) + '" alt="Cover of ' + esc(card.title) + '" />';
-  inner += '<span class="sc-main"><span class="sc-title">' + esc(card.title) + "</span>"
-    + (card.author ? '<span class="sc-author">' + esc(card.author) + "</span>" : "")
-    + (card.pill ? '<span class="sc-pill">' + esc(card.pill) + "</span>" : "")
-    + (card.topic ? '<span class="sc-pill sc-topic">' + esc(card.topic) + "</span>" : "")
-    + '</span><span class="sc-chev">' + chevron(false, 20) + "</span>";
+  var cls = "src-card";
+  if (card.group === "Articles") {
+    inner = '<span class="sc-eyebrow">Article</span>'
+      + '<span class="sc-title">' + esc(card.title) + "</span>"
+      + (card.author ? '<span class="sc-author">' + esc(card.author) + "</span>" : "")
+      + '<span class="sc-foot">'
+      + (card.topic ? '<span class="sc-pill sc-topic">' + esc(card.topic) + "</span>" : "")
+      + (card.pill ? '<span class="sc-link">' + esc(card.pill) + " &#8250;</span>" : "")
+      + "</span>";
+    cls += " art";
+  } else if (card.group === "Videos") {
+    inner = '<span class="sc-title">' + esc(card.title) + "</span>"
+      + (card.author ? '<span class="sc-author">' + esc(card.author) + "</span>" : "")
+      + '<span class="sc-foot">'
+      + (card.topic ? '<span class="sc-pill sc-topic">' + esc(card.topic) + "</span>" : "")
+      + (card.pill ? '<span class="sc-pill sc-watch">' + esc(card.pill) + "</span>" : "")
+      + "</span>";
+    cls += " vid";
+  } else {
+    var cover = card.group === "Books" ? bookCover(card.title) : null;
+    if (cover) { inner += '<img class="cover" src="' + esc(cover) + '" alt="Cover of ' + esc(card.title) + '" />'; cls += " has-cover"; }
+    inner += '<span class="sc-main"><span class="sc-title">' + esc(card.title) + "</span>"
+      + (card.author ? '<span class="sc-author">' + esc(card.author) + "</span>" : "")
+      + (card.pill ? '<span class="sc-pill">' + esc(card.pill) + "</span>" : "")
+      + (card.topic ? '<span class="sc-pill sc-topic">' + esc(card.topic) + "</span>" : "")
+      + '</span><span class="sc-chev">' + chevron(false, 20) + "</span>";
+    cls += " bk";
+  }
   var node;
   if (card.url) {
     node = document.createElement("a");
     node.href = card.url; node.target = "_blank"; node.rel = "noopener noreferrer";
     node.setAttribute("aria-label", card.title);
   } else node = document.createElement("div");
-  node.className = "src-card" + (cover ? " has-cover" : "");
+  node.className = cls;
   node.innerHTML = inner;
   return node;
 }
