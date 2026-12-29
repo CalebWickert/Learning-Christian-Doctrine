@@ -928,6 +928,10 @@ function prefetchPart(num) {
   if (num < 1 || num > 7) return;
   loadPartReading(num).then(function () { return loadPartRest(num); }).catch(function () {});
 }
+
+/* One step ahead (Caleb, Dec 29, 10:13 CST): opening the study
+   loads its first part behind the landing. */
+setTimeout(function () { prefetchPart(1); }, 600);
 function fillPartRest(num) {
   if (num !== CUR_NUM) return;
   fillPartContext(num);

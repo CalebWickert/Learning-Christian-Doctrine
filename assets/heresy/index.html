@@ -352,6 +352,10 @@ function prefetchNextHeresy(id) {
 }
 function heresyReadingLoaded(id) { return !!batchLoaded[id + ":reading"]; }
 
+/* One step ahead (Caleb, Dec 29, 10:13 CST): opening the study
+   loads its first heresy behind the landing. */
+setTimeout(function () { if (HERESIES.length) loadHeresyInOrder(HERESIES[0].id); }, 600);
+
 /* ---------- state ---------- */
 var view = "landing";
 var heresyId = HERESIES.length ? HERESIES[0].id : "";
@@ -896,6 +900,7 @@ function sectionParas(s, t) {
   return s.sources;
 }
 function renderSection(main) {
+  if (tab !== "reading" && tab !== "breakdown") tab = "reading";
   var h = curHeresy(), s = curSection();
   if (!h || !s) { view = "landing"; renderLanding(main); return; }
   var back = document.createElement("button");
@@ -914,7 +919,7 @@ function renderSection(main) {
 
   var tabs = document.createElement("div");
   tabs.className = "tabs"; tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Section views");
-  DATA.SECTION_TABS.forEach(function (t) {
+  DATA.SECTION_TABS.filter(function (t) { return t.id === "reading" || t.id === "breakdown"; }).forEach(function (t) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "tab" + (tab === t.id ? " on" : "");
     b.setAttribute("role", "tab");

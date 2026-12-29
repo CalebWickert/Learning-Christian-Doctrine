@@ -3052,6 +3052,13 @@ function prefetchNextSermon(slug) {
   loadSermonText(next, function () {});
   loadSermonBreakdown(next, function () {});
 }
+
+/* One step ahead (Caleb, Dec 29, 10:13 CST): opening the study
+   loads its first sermon behind the landing. */
+setTimeout(function () {
+  var first = sermonShownSlugs()[0];
+  if (first) { loadSermonText(first, function () {}); loadSermonBreakdown(first, function () {}); }
+}, 600);
 var sermonCurrentSlug = null;
 var sermonCurrentTitle = "";
 function loadSermonText(slug, cb) {

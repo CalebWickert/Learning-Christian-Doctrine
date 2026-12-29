@@ -998,8 +998,6 @@
         <div class="tabs" role="tablist" aria-label="Unit views">
           <button class="tab on" data-tab="reading" role="tab">Reading</button>
           <button class="tab" data-tab="breakdown" role="tab">Breakdown</button>
-          <button class="tab" data-tab="context" role="tab">Context</button>
-          <button class="tab" data-tab="sources" role="tab">Sources</button>
         </div>
 
         <div class="pane active" id="pane-reading"></div>
@@ -1138,6 +1136,14 @@ function prefetchNextDoc(id) {
     ensureBatch(next, "reading").then(function () { return ensureBatch(next, "breakdown"); }).then(function () { return ensureBatch(next, "rest"); });
   }, 400);
 }
+
+/* One step ahead (Caleb, Dec 29, 10:13 CST): opening the study
+   loads its first document behind the home, and the next one
+   behind that, so the first tap meets no fresh load. */
+setTimeout(function () {
+  var o = docOrderIds();
+  if (o.length) ensureDocFull(o[0]).then(function () { prefetchNextDoc(o[0]); });
+}, 600);
 
 
 function el(id) { return document.getElementById(id); }
@@ -4081,6 +4087,7 @@ function goNextUnit() {
   openUnit(currentDoc, i, currentTabName());
 }
 function activateUnitTab(name) {
+  if (name !== "reading" && name !== "breakdown") name = "reading";
   /* Tab-scoped play, in the template's order: stop the voice and
      discard the queue, clear the selection, then activate the
      chosen tab. The reader stays on the chosen tab in every case;
