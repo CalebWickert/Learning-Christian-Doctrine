@@ -589,6 +589,7 @@ function renderUnit(){
     b.addEventListener("click", function(){ openUnit(e, parseInt(b.getAttribute("data-unit"), 10), nav.tab); window.scrollTo(0,0); });
   });
   bindIndexRows(e);
+  bindChapterFilter();
   setUnitPlayContext();
   afterRender();
 }
@@ -687,13 +688,21 @@ function renderChapter(){
     + back
     + '<h1 class="page">' + esc(c.h) + '</h1>'
     + '<p class="doc-line">' + esc(e.name) + ' \u00B7 ' + esc(part.title) + (books && bl ? ' \u00B7 ' + esc(bl) : '') + '</p>'
-    + secBoxHTML("Reading", null, c.p.map(function(p){ return '<p class="sel-p">' + esc(p) + '</p>'; }).join(""))
-    + (c.b && c.b.length ? secBoxHTML("Breakdown", null, c.b.map(function(t){ return '<p class="sel-p">' + esc(t) + '</p>'; }).join("")) : '')
+    + '<div class="tabs" role="tablist" aria-label="' + esc(c.h) + '">'
+    + ["reading","breakdown"].map(function(t){
+        return '<button class="tab' + (nav.tab === t ? " on" : "") + '" data-tab="' + t + '" role="tab">' + t.charAt(0).toUpperCase() + t.slice(1) + '</button>';
+      }).join("")
+    + '</div>'
+    + '<div class="pane' + (nav.tab === "reading" ? " active" : "") + '" data-pane="reading">' + secBoxHTML("Reading", null, c.p.map(function(p){ return '<p class="sel-p">' + esc(p) + '</p>'; }).join("")) + '</div>'
+    + '<div class="pane' + (nav.tab === "breakdown" ? " active" : "") + '" data-pane="breakdown">' + (c.b && c.b.length ? secBoxHTML("Breakdown", null, c.b.map(function(t){ return '<p class="sel-p">' + esc(t) + '</p>'; }).join("")) : secBoxHTML("Breakdown", null, "")) + '</div>'
     + '<nav class="sec-nav" aria-label="Previous and next chapter">'
     + (prev ? '<button class="sec-nav-link prev" data-chapter="' + (ci - 1) + '"><span aria-hidden="true">&#8249;</span> ' + esc(prev.h) + '</button>' : '<span></span>')
     + (next ? '<button class="sec-nav-link next" data-chapter="' + (ci + 1) + '">' + esc(next.h) + ' <span aria-hidden="true">&#8250;</span></button>' : '')
     + '</nav>';
   mainEl.innerHTML = h;
+  mainEl.querySelectorAll("[data-tab]").forEach(function(b){
+    b.addEventListener("click", function(){ activateTab(b.getAttribute("data-tab")); });
+  });
   bindIndexRows(e);
   setPlayContext(c.h, []);
   afterRender();
@@ -711,10 +720,50 @@ function readingPaneHTML(e, part){
       (part.source ? '<span class="rl-s">' + esc(part.source) + '</span>' : '') + '</p>';
   }
   if (indexMode(part)) return h + indexHTML(part);
-  part.chapters.forEach(function(c){
-    h += secBoxHTML(c.h, null, c.p.map(function(p){ return '<p class="sel-p">' + esc(p) + '</p>'; }).join(""));
+  /* All of this writing's reading stands on this one page: the
+     page carries the Confessions section selector's dropdown
+     filter, in the same filter box form, listing the chapters;
+     choosing one lands on that chapter's box. */
+  if (part.chapters.length > 1){
+    h += '<div class="filter-box" id="chapterFilter"><button class="filter-btn" id="chapterFilterBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select chapter">'
+      + '<span class="f-row"><span class="f-label">Chapter</span><span class="f-value" id="chapterFilterValue">' + esc(part.chapters[0].h) + '</span></span>'
+      + '<span class="chev" aria-hidden="true">&#8250;</span></button>'
+      + '<div class="filter-panel" id="chapterPanel" role="listbox" aria-label="Chapter">'
+      + part.chapters.map(function(c, ci){
+          return '<button class="filter-opt" role="option" data-cf="' + ci + '" aria-selected="' + (ci === 0) + '"><span class="f-check" aria-hidden="true">' + (ci === 0 ? "&#10003;" : "") + '</span><span class="f-opt-label">' + esc(c.h) + '</span></button>';
+        }).join("")
+      + '</div></div>';
+  }
+  part.chapters.forEach(function(c, ci){
+    h += '<div id="rd-chap-' + ci + '">' + secBoxHTML(c.h, null, c.p.map(function(p){ return '<p class="sel-p">' + esc(p) + '</p>'; }).join("")) + '</div>';
   });
   return h;
+}
+function bindChapterFilter(){
+  var box = document.getElementById("chapterFilter");
+  if (!box) return;
+  var btn = document.getElementById("chapterFilterBtn");
+  var val = document.getElementById("chapterFilterValue");
+  var panel = document.getElementById("chapterPanel");
+  btn.addEventListener("click", function(){
+    var open = box.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  panel.querySelectorAll("[data-cf]").forEach(function(o){
+    o.addEventListener("click", function(){
+      var ci = o.getAttribute("data-cf");
+      val.textContent = o.querySelector(".f-opt-label").textContent;
+      panel.querySelectorAll(".filter-opt").forEach(function(x){
+        var on = x.getAttribute("data-cf") === ci;
+        x.setAttribute("aria-selected", String(on));
+        x.querySelector(".f-check").innerHTML = on ? "&#10003;" : "";
+      });
+      box.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      var target = document.getElementById("rd-chap-" + ci);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 }
 function breakdownPaneHTML(e, part){
   var h = "";
@@ -759,7 +808,8 @@ function activateTab(name){
   nav.tab = name;
   mainEl.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-tab") === name); });
   mainEl.querySelectorAll(".pane").forEach(function(p){ p.classList.toggle("active", p.getAttribute("data-pane") === name); });
-  setUnitPlayContext();
+  if (nav.view === "chapter"){ var cc = partsOf(nav.entry)[nav.partIdx].chapters[nav.chapterIdx]; setPlayContext(cc.h, []); }
+  else setUnitPlayContext();
   window.scrollTo(0, 0);
   syncBottomClearance();
 }
