@@ -1035,13 +1035,9 @@
 
     <div class="toast" id="toast" role="status"></div>
 
-    <script src="assets/gdoc-data.js"></script>
-    <script src="assets/lib-breakdowns.js"></script>
-    <script src="assets/catechism-confession.js"></script>
-    <script src="assets/core-data.js"></script>
-    <script src="assets/recorded.js"></script>
-    <script src="assets/extra-sources.js"></script>
-    <script>
+                    <script src="assets/light-index.js"></script>
+<script src="assets/recorded.js"></script>
+        <script>
 /* Confessions Solo Study: renderer built on the UI Design for
    Document Study template. Content carried over in full from the
    published solo study at burningwickministries.org/confessions. */
@@ -1054,8 +1050,95 @@ var DOCMETA = CORE.DOCMETA || {};
 var BIBLE_BOOKS = CORE.BIBLE_BOOKS || [];
 var BIBLE_ABBR = CORE.BIBLE_ABBR || {};
 var BIBLE_EXTRA_ALIASES = CORE.BIBLE_EXTRA_ALIASES || {};
-var AUDIO_BASE = "https://cdn.jsdelivr.net/gh/CalebWickert/Learning-Christian-Doctrine@audio/";
+var AUDIO_BASE = "https://cdn.jsdelivr.net/gh/CalebWickert/learning-christian-doctrine@audio/";
 var DOCTRINE = "https://burningwickministries.org/learning-christian-doctrine/";
+/* ================= per-document batch loading =================
+   Restructured Dec 29, 2026 on Caleb's partial-loading direction:
+   everything for a document is still set to load, in batches in
+   the reader's order. When a document is opened, its reading batch
+   (data/<id>.reading.json) loads first and fast and the document
+   renders from it (for the chunk documents the reading text itself
+   still arrives by the standing chunk file, in parallel); its
+   breakdown batch (data/<id>.breakdown.json, the breakdowns and
+   the catechism pairing panels) lands right behind it and fills
+   the Breakdown pane in place; then its rest batch
+   (data/<id>.rest.json: the document's Context, its extra Sources
+   at document and unit level, and its remaining data) lands in the
+   background and fills the Context and Sources in place. Each
+   batch is fetched once and held for the session. After a document
+   is fully loaded, the next document in the study's order is
+   prefetched the same way, so moving forward meets no fresh delay.
+   The light index in assets/light-index.js carries only the
+   navigation metadata; window.RECORDED_MAP still loads eagerly,
+   because recPath() reads it synchronously at render time and
+   most of its keys are verse recordings shared across documents. */
+var BATCH_STATE = {}, BATCH_PROMISES = {};
+function batchKinds(id) { return (window.DOC_BATCHES && window.DOC_BATCHES[id]) || []; }
+function mergeBatch(id, kind, pay) {
+  if (!pay) return;
+  if (pay.core) Object.keys(pay.core).forEach(function (k) { CORE[k] = pay.core[k]; });
+  if (pay.corePartContext) { CORE.PART_CONTEXT = CORE.PART_CONTEXT || {}; Object.keys(pay.corePartContext).forEach(function (k) { CORE.PART_CONTEXT[k] = pay.corePartContext[k]; }); }
+  if (pay.docmetaContextParas) { var m = DOCMETA[id]; if (m) m.contextParas = pay.docmetaContextParas.__; }
+  if (pay.gdocBd) GDOC.bd[id] = pay.gdocBd.__;
+  if (pay.gdocContext) GDOC.context[id] = pay.gdocContext.__;
+  if (pay.libBd) LIB_BD[id] = pay.libBd.__;
+  if (pay.catConf) CAT_CONF[id] = pay.catConf.__;
+  if (pay.extraDocs) window.EXTRA_SOURCES.docs[id] = pay.extraDocs.__;
+  if (pay.extraUnits) window.EXTRA_SOURCES.units[id] = pay.extraUnits.__;
+}
+function fetchBatch(id, kind) {
+  var key = id + "." + kind;
+  if (BATCH_STATE[key]) return Promise.resolve(true);
+  if (!BATCH_PROMISES[key]) {
+    BATCH_PROMISES[key] = fetch("data/" + key + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (pay) {
+      if (pay) mergeBatch(id, kind, pay);
+      BATCH_STATE[key] = 1;
+      return !!pay;
+    }).catch(function () { BATCH_STATE[key] = 1; return false; });
+  }
+  return BATCH_PROMISES[key];
+}
+function ensureBatch(id, kind) {
+  if (batchKinds(id).indexOf(kind) === -1) { BATCH_STATE[id + "." + kind] = 1; return Promise.resolve(false); }
+  return fetchBatch(id, kind);
+}
+function rebuildDoc(id) {
+  if (!BUILT[id]) return Promise.resolve(null);
+  delete BUILT[id];
+  return buildDoc(id).then(function (doc) {
+    if (currentDoc && currentDoc.id === id) currentDoc = doc;
+    if (typeof listDoc !== "undefined" && listDoc && listDoc.id === id) listDoc = doc;
+    if (navState.docId === id && !playState.playing) {
+      if (navState.view === "unit" && currentDoc && currentDoc.id === id) openUnit(doc, navState.unitIdx || 0, currentTabName());
+      else if (navState.view === "doc") renderDoc(doc);
+    }
+    return doc;
+  });
+}
+function loadRestInOrder(id) {
+  return ensureBatch(id, "breakdown").then(function () { return rebuildDoc(id); })
+    .then(function () { return ensureBatch(id, "rest"); })
+    .then(function () { return rebuildDoc(id); })
+    .then(function () { prefetchNextDoc(id); });
+}
+function ensureDocFull(id) {
+  return ensureBatch(id, "reading").then(function () { return ensureBatch(id, "breakdown"); }).then(function () { return ensureBatch(id, "rest"); });
+}
+function docOrderIds() {
+  var out = [];
+  (CORE.HOME_GROUPS || []).forEach(function (g) { (g.docs || []).forEach(function (d) { var id = CARD_TO_DOC[d.title]; if (id && out.indexOf(id) === -1) out.push(id); }); });
+  return out;
+}
+function prefetchNextDoc(id) {
+  var order = docOrderIds();
+  var i = order.indexOf(id);
+  var next = i >= 0 ? order[i + 1] : null;
+  if (!next) return;
+  setTimeout(function () {
+    ensureBatch(next, "reading").then(function () { return ensureBatch(next, "breakdown"); }).then(function () { return ensureBatch(next, "rest"); });
+  }, 400);
+}
+
 
 function el(id) { return document.getElementById(id); }
 function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -3737,13 +3820,15 @@ var unitSelected = {};
 function openDoc(id, parentDoc) {
   if (!id) return;
   navState.parentDoc = parentDoc || null;
-  buildDoc(id).then(function (doc) {
+  ensureBatch(id, "reading").then(function () {
+    return buildDoc(id);
+  }).then(function (doc) {
     navState.docId = id;
     renderDoc(doc);
     showView("doc");
+    loadRestInOrder(id);
   });
-}
-function renderDoc(doc) {
+}function renderDoc(doc) {
   var meta = doc.meta;
   el("docBack").innerHTML = "&#8249; " + (navState.parentDoc ? esc(docMeta(navState.parentDoc).title) : "The Confessions");
   el("docTitle").textContent = meta.title;
@@ -4336,7 +4421,7 @@ document.addEventListener("click", function (e) {
   });
 });
 el("docBack").addEventListener("click", function () {
-  if (navState.parentDoc) { var p = navState.parentDoc; navState.parentDoc = null; buildDoc(p).then(function (doc) { renderDoc(doc); showView("doc"); }); }
+  if (navState.parentDoc) { var p = navState.parentDoc; navState.parentDoc = null; openDoc(p); }
   else showView("home");
 });
 el("unitBack").addEventListener("click", function () {
