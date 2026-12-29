@@ -799,7 +799,7 @@
 </div>
 </div>
 
-<script src="assets/sermon-docs.js"></script>
+<script src="assets/sermon-catalog.js"></script>
 <script>
 var SERMON_TRADITIONS = { "Martin Luther": "Lutheran", "Philip Melanchthon": "Lutheran", "Hugh Latimer": "Anglican", "John Knox": "Reformed / Presbyterian", "John Calvin": "Reformed", "John Donne": "Anglican", "Jeremy Taylor": "Anglican", "Richard Baxter": "Puritan", "John Bunyan": "Baptist / Puritan", "John Howe": "Puritan / Nonconformist", "Gilbert Tennent": "Presbyterian", "Jonathan Edwards": "Congregational / Reformed", "John Wesley": "Methodist", "Charles Wesley": "Methodist", "George Whitefield": "Calvinistic Methodist", "Timothy Dwight": "Congregational", "Robert Hall": "Baptist", "Christmas Evans": "Baptist", "Lyman Beecher": "Presbyterian / Congregational", "Thomas Chalmers": "Presbyterian (Free Church)", "Charles Haddon Spurgeon": "Baptist", "Alexander Maclaren": "Baptist", "Joseph Parker": "Congregational", "Phillips Brooks": "Episcopal", "Dwight L. Moody": "Evangelical", "Alexander Whyte": "Presbyterian (Free Church)", "Jacques Saurin": "French Reformed", "Thomas Guthrie": "Presbyterian (Free Church)", "Edwards Amasa Park": "Congregational", "Frederick W. Robertson": "Anglican", "Newman Hall": "Congregational", "John A. Broadus": "Baptist", "James Stalker": "Presbyterian (Free Church)", "John Clifford": "Baptist", "Henry Drummond": "Free Church / Evangelical" };
 /* Bible reference tables, carried verbatim from the Primary page. */
@@ -2635,7 +2635,7 @@ var VERSE_UNIT = {
 "use strict";
 function el(id) { return document.getElementById(id); }
 
-var AUDIO_BASE = "https://cdn.jsdelivr.net/gh/CalebWickert/Learning-Christian-Doctrine@audio/";
+var AUDIO_BASE = "https://cdn.jsdelivr.net/gh/CalebWickert/learning-christian-doctrine@audio/";
 /* Four sermons exceed jsDelivr's 20 MB file limit and play from the
    audio branch as two halves, exactly as the Primary wires them:
    the queue for one of them plays part 1 then part 2 as one
@@ -3000,6 +3000,62 @@ function buildHomeSources() {
    gives it: the full Reading (the preacher's words alone, loaded
    from the same text files the Primary carries), a Breakdown in
    the settled format, Context, and Sources. */
+/* ================= Per-sermon data, loaded in batches =================
+   Batch order for an opened sermon, in the reader's order:
+   1. the Reading (assets/sermons/assets/data/<slug>.js, unchanged);
+   2. the Breakdown (data/<slug>.breakdown.json), right behind it;
+   3. Context and the sermon's Sources data (data/<slug>.rest.json),
+      in the background once the Breakdown stands.
+   Everything is set to load; only the order changed. Each file is
+   fetched once and kept for the session. After the visible sermon
+   renders, the next sermon in the reader's current list order (the
+   active Tradition/Topic filters respected) is prefetched through
+   the same loaders, so stepping forward meets no fresh delay. */
+var sermonBatchCache = {};
+var sermonBatchPending = {};
+function fetchSermonBatch(slug, kind, cb) {
+  var key = slug + "|" + kind;
+  if (sermonBatchCache[key]) { cb(sermonBatchCache[key]); return; }
+  if (sermonBatchPending[key]) { sermonBatchPending[key].push(cb); return; }
+  sermonBatchPending[key] = [cb];
+  fetch("data/" + slug + "." + kind + ".json").then(function (r) {
+    if (!r.ok) throw new Error("batch " + r.status);
+    return r.json();
+  }).then(function (data) {
+    sermonBatchCache[key] = data;
+    var cbs = sermonBatchPending[key] || []; delete sermonBatchPending[key];
+    cbs.forEach(function (f) { f(data); });
+  }).catch(function () {
+    var cbs = sermonBatchPending[key] || []; delete sermonBatchPending[key];
+    cbs.forEach(function (f) { f(null); });
+  });
+}
+function loadSermonBreakdown(slug, cb) { fetchSermonBatch(slug, "breakdown", function (d) { cb(d && d.breakdown ? d.breakdown : null); }); }
+function loadSermonRest(slug, cb) { fetchSermonBatch(slug, "rest", function (d) { cb(d || null); }); }
+function sermonShownSlugs() {
+  var shown = [];
+  sermonTraditionOrder().forEach(function (trad) {
+    if (!sermTradState.all && !sermTradState.set[trad]) return;
+    sermonItems().forEach(function (it) {
+      if (SERMON_TRADITIONS[sermonPreacherOf(it)] !== trad) return;
+      if (!sermTopicState.all) {
+        var topics = it.topics || [], ok = false;
+        for (var i = 0; i < topics.length; i++) if (sermTopicState.set[topics[i]]) ok = true;
+        if (!ok) return;
+      }
+      shown.push(it.sermon);
+    });
+  });
+  return shown;
+}
+function prefetchNextSermon(slug) {
+  var shown = sermonShownSlugs();
+  var i = shown.indexOf(slug);
+  if (i < 0 || i >= shown.length - 1) return;
+  var next = shown[i + 1];
+  loadSermonText(next, function () {});
+  loadSermonBreakdown(next, function () { loadSermonRest(next, function () {}); });
+}
 var sermonCurrentSlug = null;
 var sermonCurrentTitle = "";
 function loadSermonText(slug, cb) {
@@ -3055,82 +3111,24 @@ function openSermonDoc(slug) {
   makeCopyable(ledeEl, " \u2014 " + meta.title + ", " + meta.preacher);
   var cite = " \u2014 " + meta.title + ", " + meta.preacher;
 
+  /* Batch 3 (background, after the Breakdown stands): Context and
+     Sources. Their panes stand empty in place until the batch lands,
+     so nothing shifts when they fill. */
   var ctx = el("serm-pane-context");
   ctx.innerHTML = "";
   var ctxB = sermonBlock("sermon-" + slug + "-context", "context", meta.title + " \u00B7 Context");
-  (meta.context || []).forEach(function (tx) {
-    var p = document.createElement("p");
-    p.textContent = tx;
-    ctxB.text.appendChild(p);
-  });
   ctx.appendChild(ctxB.blk);
-  makeCopyable(ctxB.text, cite);
+  var rs = el("serm-pane-sources");
+  rs.innerHTML = "";
 
+  /* Batch 2 (right behind the Reading): the Breakdown. Its block
+     stands in place from the open and fills when the batch lands. */
   var bd = el("serm-pane-breakdown");
   bd.innerHTML = "";
   var bdB = sermonBlock("sermon-" + slug + "-breakdown", "breakdown", meta.title + " \u00B7 Breakdown");
-  (meta.breakdown || []).forEach(function (pt, pi) {
-    var point = document.createElement("div");
-    point.className = "point";
-    var h = document.createElement("h3");
-    h.textContent = (pi + 1) + ". " + pt.head;
-    point.appendChild(h);
-    var body = document.createElement("p");
-    body.textContent = pt.body;
-    point.appendChild(body);
-    if (pt.refs && pt.refs.length) {
-      var block = document.createElement("div");
-      block.className = "refs-block";
-      var line = document.createElement("p");
-      line.className = "proof-line";
-      var tag = document.createElement("span");
-      tag.className = "proof-tag";
-      tag.textContent = "Proof texts:";
-      line.appendChild(tag);
-      line.appendChild(document.createTextNode(" "));
-      pt.refs.forEach(function (ref, ri) {
-        if (ri > 0) line.appendChild(document.createTextNode(", "));
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "ref-link";
-        b.setAttribute("data-gref", ref);
-        b.textContent = shortRef(ref);
-        line.appendChild(b);
-      });
-      block.appendChild(line);
-      var versesBlock = document.createElement("div");
-      versesBlock.className = "verses-block";
-      var versesHead = document.createElement("div");
-      versesHead.className = "verses-head";
-      var vtag = document.createElement("span");
-      vtag.className = "proof-tag"; vtag.textContent = "Verses";
-      versesHead.appendChild(vtag);
-      versesBlock.appendChild(versesHead);
-      var panels = document.createElement("div");
-      panels.className = "href-panels";
-      versesBlock.appendChild(panels);
-      block.appendChild(versesBlock);
-      point.appendChild(block);
-    }
-    bdB.text.appendChild(point);
-  });
   bd.appendChild(bdB.blk);
-  makeCopyable(bdB.text, cite);
-
-  var rs = el("serm-pane-sources");
-  rs.innerHTML = "";
-  rs.appendChild(resNote("Links are available for different resources related to this document."));
-  var topicName = sermonTopicName(meta);
-  var srcGroups = document.createElement("div");
-  srcGroups.className = "src-groups";
-  srcGroups.appendChild(resSourceGroup("Books", [
-    resSourceCard(meta.title, meta.preacher, "Available at Amazon", topicName, amazonSearch(meta.title, meta.preacher))
-  ]));
-  srcGroups.appendChild(resSourceGroup("Articles", [
-    resSourceCard(meta.srcLabel, meta.preacher, readAtLabel(meta.srcUrl), topicName, meta.srcUrl)
-  ]));
-  rs.appendChild(srcGroups);
-
+  /* Batch 1 (first and fast): the Reading, from its own unchanged
+     per-sermon text file. */
   var rd = el("serm-pane-reading");
   rd.innerHTML = "";
   var rdB = sermonBlock("sermon-" + slug, "reading", meta.title);
@@ -3161,6 +3159,86 @@ function openSermonDoc(slug) {
     invalidateBlocks();
     preloadDurations();
     paintProgress();
+    /* The visible sermon stands rendered: prefetch the next sermon
+       in the reader's current list order. */
+    prefetchNextSermon(slug);
+  });
+
+  loadSermonBreakdown(slug, function (breakdown) {
+    if (sermonCurrentSlug !== slug) return;
+    (breakdown || []).forEach(function (pt, pi) {
+      var point = document.createElement("div");
+      point.className = "point";
+      var h = document.createElement("h3");
+      h.textContent = (pi + 1) + ". " + pt.head;
+      point.appendChild(h);
+      var body = document.createElement("p");
+      body.textContent = pt.body;
+      point.appendChild(body);
+      if (pt.refs && pt.refs.length) {
+        var block = document.createElement("div");
+        block.className = "refs-block";
+        var line = document.createElement("p");
+        line.className = "proof-line";
+        var tag = document.createElement("span");
+        tag.className = "proof-tag";
+        tag.textContent = "Proof texts:";
+        line.appendChild(tag);
+        line.appendChild(document.createTextNode(" "));
+        pt.refs.forEach(function (ref, ri) {
+          if (ri > 0) line.appendChild(document.createTextNode(", "));
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ref-link";
+          b.setAttribute("data-gref", ref);
+          b.textContent = shortRef(ref);
+          line.appendChild(b);
+        });
+        block.appendChild(line);
+        var versesBlock = document.createElement("div");
+        versesBlock.className = "verses-block";
+        var versesHead = document.createElement("div");
+        versesHead.className = "verses-head";
+        var vtag = document.createElement("span");
+        vtag.className = "proof-tag"; vtag.textContent = "Verses";
+        versesHead.appendChild(vtag);
+        versesBlock.appendChild(versesHead);
+        var panels = document.createElement("div");
+        panels.className = "href-panels";
+        versesBlock.appendChild(panels);
+        block.appendChild(versesBlock);
+        point.appendChild(block);
+      }
+      bdB.text.appendChild(point);
+    });
+    makeCopyable(bdB.text, cite);
+    invalidateBlocks();
+    preloadDurations();
+    paintProgress();
+    /* Batch 3 follows the Breakdown, in the background. */
+    loadSermonRest(slug, function (rest) {
+      if (sermonCurrentSlug !== slug || !rest) return;
+      ((rest && rest.context) || []).forEach(function (tx) {
+        var p = document.createElement("p");
+        p.textContent = tx;
+        ctxB.text.appendChild(p);
+      });
+      makeCopyable(ctxB.text, cite);
+      rs.appendChild(resNote("Links are available for different resources related to this document."));
+      var topicName = sermonTopicName(meta);
+      var srcGroups = document.createElement("div");
+      srcGroups.className = "src-groups";
+      srcGroups.appendChild(resSourceGroup("Books", [
+        resSourceCard(meta.title, meta.preacher, "Available at Amazon", topicName, amazonSearch(meta.title, meta.preacher))
+      ]));
+      srcGroups.appendChild(resSourceGroup("Articles", [
+        resSourceCard(rest.srcLabel, meta.preacher, readAtLabel(rest.srcUrl), topicName, rest.srcUrl)
+      ]));
+      rs.appendChild(srcGroups);
+      invalidateBlocks();
+      preloadDurations();
+      paintProgress();
+    });
   });
 
   /* The in-flow previous/next row at the foot of the sermon's
@@ -3201,6 +3279,7 @@ function openSermonDoc(slug) {
   syncBottomClearance();
   paintProgress();
 }
+
 el("sermBackBtn").addEventListener("click", function () {
   stopPlayer();
   clearSelection();
