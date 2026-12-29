@@ -189,6 +189,19 @@ h1.page{margin:0 0 6px;font-size:1.65rem;line-height:1.18}
    of the card at the same spot on every card. */
 .src-card .r-title{flex:1 1 auto;font-weight:700;font-size:.95rem;line-height:1.3;display:block;color:var(--text)}
 .src-card .sc-main .pill{margin-top:auto}
+/* Article card, the mirrored form: the gold ARTICLE eyebrow, the
+   title, the source line, and at the foot the gold read link
+   carrying the wording the card already has. The card is a flex
+   column and the foot takes the auto margin, so the foot stands
+   at the card's bottom inside it. The Books cards keep the text
+   form: no cover image stands in this study's data for its two
+   library sets. */
+.src-card.art { display:flex;flex-direction:column }
+.src-card .sc-eyebrow { color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-right:32px }
+.src-card.art .r-title { flex:0 0 auto;font-size:1rem;margin-top:7px }
+.src-card .sc-link { color:var(--gold);font-weight:700;font-size:.9rem;white-space:nowrap }
+.src-card .sc-foot { display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px }
+.src-card .sc-foot .pill { margin:0 }
 .src-card .r-author{color:var(--muted);font-size:.9rem;margin-top:3px;display:block;line-height:1.45}
 .src-card .r-desc{color:var(--body);font-size:.9rem;margin-top:6px;display:block;line-height:1.45}
 .src-card .r-used{color:var(--muted);font-size:.88rem;margin-top:4px;display:block;line-height:1.45}
@@ -408,17 +421,26 @@ function srcPill(url){
   var host = String(url || "").replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];
   return "Read at " + host;
 }
-function srcCardHTML(s){
-  var inner = '<span class="sc-top"><span class="sc-main"><span class="r-title">' + esc(s.name) + '</span>' +
-    (s.author ? '<span class="r-author">' + esc(s.author) + '</span>' : '') +
-    '<span class="pill pill-outline">' + esc(srcPill(s.url)) + '</span>' +
-    '</span></span><span class="sc-chev" aria-hidden="true">&#8250;</span>';
-  if (s.url) return '<a class="src-card has-chev" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + inner + '</a>';
-  return '<div class="src-card has-chev">' + inner + '</div>';
+function srcCardHTML(s, kind){
+  var inner, cls;
+  if (kind === "Articles") {
+    inner = '<span class="sc-eyebrow">Article</span><span class="r-title">' + esc(s.name) + '</span>' +
+      (s.author ? '<span class="r-author">' + esc(s.author) + '</span>' : '') +
+      '<span class="sc-foot"><span class="sc-link">' + esc(srcPill(s.url)) + ' &#8250;</span></span>';
+    cls = "src-card art";
+  } else {
+    inner = '<span class="sc-top"><span class="sc-main"><span class="r-title">' + esc(s.name) + '</span>' +
+      (s.author ? '<span class="r-author">' + esc(s.author) + '</span>' : '') +
+      '<span class="pill pill-outline">' + esc(srcPill(s.url)) + '</span>' +
+      '</span></span><span class="sc-chev" aria-hidden="true">&#8250;</span>';
+    cls = "src-card bk has-chev";
+  }
+  if (s.url) return '<a class="' + cls + '" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + inner + '</a>';
+  return '<div class="' + cls + '">' + inner + '</div>';
 }
 function srcGroupHTML(title, list){
   return '<div class="src-group" data-drop><button class="src-head" aria-expanded="false"><span class="grow"><span class="g-title">' + title + '</span></span><span class="chev" aria-hidden="true">&#8250;</span></button>' +
-    '<div class="src-body"><div class="hscroll">' + list.map(srcCardHTML).join("") + '</div></div></div>';
+    '<div class="src-body"><div class="hscroll">' + list.map(function (x) { return srcCardHTML(x, title); }).join("") + '</div></div></div>';
 }
 function sourcesGroupsHTML(){
   if (!SOURCES.length) return "";
