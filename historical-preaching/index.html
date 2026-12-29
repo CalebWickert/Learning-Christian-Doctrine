@@ -290,15 +290,15 @@
   /* Source cards match the Books to Read card: cover left, title, author,
      an outlined availability pill, then a filled topic pill. */
   .src-card {
-    flex: 0 0 auto; width: 322px; max-width: calc(100vw - 64px); scroll-snap-align: start;
+    flex: 0 0 auto; width: 400px; max-width: calc(100vw - 64px); scroll-snap-align: start;
     background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
     padding: var(--src-card-pad); text-decoration: none; color: inherit; display: block; position: relative;
   }
   .src-card .sc-top { display: flex; gap: var(--stack-gap); align-items: stretch; }
   .src-card img.cover { width: 86px; height: 129px; object-fit: cover; border-radius: 8px; display: block; background: var(--surface-3); flex: 0 0 auto; align-self: flex-start; }
   .src-card img.thumb { width: 100%; height: 118px; object-fit: cover; border-radius: 8px; display: block; background: var(--surface-3); margin-bottom: 11px; }
-  .src-card .sc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-  .src-card .r-title { font-weight: 700; font-size: var(--h4-size); line-height: 1.3; display: block; color: var(--text); }
+  .src-card .sc-main { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+  .src-card .r-title { flex: 1 1 auto; font-weight: 700; font-size: .95rem; line-height: 1.3; display: block; color: var(--text); }
   .src-card .r-author { color: var(--muted); font-size: var(--body-size); margin-top: var(--meta-gap); display: block; line-height: 1.45; }
   .src-card .r-sub { color: var(--muted); font-size: var(--body-size); margin-top: var(--meta-gap); display: block; line-height: 1.45; }
   .src-card .sc-chev { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; line-height: 1; }
@@ -309,7 +309,20 @@
   }
   .pill-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
   .pill-topic { background: var(--surface-3); color: var(--accent); border: 1px solid transparent; }
+  .src-card .sc-main .pill { margin-top: auto; }
+  .src-card .sc-main .pill ~ .pill { margin-top: var(--pill-space); }
   .src-card.wide { width: 272px; }
+  /* Article card, the mirrored form: the gold ARTICLE eyebrow, the
+     title, the source line, and at the foot the filled topic pill
+     beside the gold read link carrying the wording the card already
+     has. The card is a flex column and the foot takes the auto
+     margin, so the foot stands at the card's bottom inside it. */
+  .src-card.art { display: flex; flex-direction: column; }
+  .src-card .sc-eyebrow { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-right: 32px; }
+  .src-card.art .r-title { flex: 0 0 auto; font-size: 1rem; margin-top: 7px; }
+  .src-card .sc-link { color: var(--accent); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+  .src-card .sc-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
+  .src-card .sc-foot .pill { margin: 0; }
 
   /* ---------- Parts list ---------- */
   .row-item {
@@ -2889,12 +2902,44 @@ function resNote(text) {
   p.textContent = text;
   return p;
 }
-function resSourceCard(title, author, avail, topic, url) {
+function resSourceCard(title, author, avail, topic, url, kind) {
   var a = document.createElement("a");
-  a.className = "src-card has-chev";
   a.href = url;
   a.target = "_blank";
   a.rel = "noopener";
+  if (kind === "Articles") {
+    /* Article card, the mirrored form: the gold ARTICLE eyebrow, the
+       title, the source line, and at the foot the filled topic pill
+       beside the gold read link. */
+    a.className = "src-card art";
+    var eb = document.createElement("span");
+    eb.className = "sc-eyebrow";
+    eb.textContent = "Article";
+    a.appendChild(eb);
+    var t2 = document.createElement("span");
+    t2.className = "r-title";
+    t2.textContent = title;
+    a.appendChild(t2);
+    var au2 = document.createElement("span");
+    au2.className = "r-author";
+    au2.textContent = author;
+    a.appendChild(au2);
+    var foot = document.createElement("span");
+    foot.className = "sc-foot";
+    if (topic) {
+      var tp2 = document.createElement("span");
+      tp2.className = "pill pill-topic";
+      tp2.textContent = topic;
+      foot.appendChild(tp2);
+    }
+    var lk = document.createElement("span");
+    lk.className = "sc-link";
+    lk.textContent = avail + " \u203A";
+    foot.appendChild(lk);
+    a.appendChild(foot);
+    return a;
+  }
+  a.className = "src-card bk has-chev";
   var main = document.createElement("span");
   main.className = "sc-main";
   var t = document.createElement("span");
@@ -2909,6 +2954,12 @@ function resSourceCard(title, author, avail, topic, url) {
   pa.className = "pill pill-outline";
   pa.textContent = avail;
   main.appendChild(pa);
+  if (topic) {
+    var tp = document.createElement("span");
+    tp.className = "pill pill-topic";
+    tp.textContent = topic;
+    main.appendChild(tp);
+  }
   a.appendChild(main);
   var ch = document.createElement("span");
   ch.className = "sc-chev";
@@ -2967,7 +3018,7 @@ function buildHomeSources() {
     var k = homeSourceKey(title, url);
     if (seenB[k]) return;
     seenB[k] = 1;
-    books.push(resSourceCard(title, author, "Available at Amazon", topic, url));
+    books.push(resSourceCard(title, author, "Available at Amazon", topic, url, "Books"));
   }
   addBook("Religious Affections", "Jonathan Edwards", "https://www.amazon.com/dp/0851514944", "");
   addBook("Sermons on Several Occasions", "John Wesley", "https://www.amazon.com/dp/1016074654", "");
@@ -2979,7 +3030,7 @@ function buildHomeSources() {
     var ak = homeSourceKey(meta.srcLabel, meta.srcUrl);
     if (!seenA[ak]) {
       seenA[ak] = 1;
-      articles.push(resSourceCard(meta.srcLabel, meta.preacher, readAtLabel(meta.srcUrl), topic, meta.srcUrl));
+      articles.push(resSourceCard(meta.srcLabel, meta.preacher, readAtLabel(meta.srcUrl), topic, meta.srcUrl, "Articles"));
     }
   });
   wrap.appendChild(resSourceGroup("Books", books));
