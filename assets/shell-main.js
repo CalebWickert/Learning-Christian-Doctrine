@@ -7911,7 +7911,7 @@
          pauseOrStop pauses a recorded session so the same control
          resumes it where it stopped, the pause and resume the
          device engine cannot offer. ---- */
-      var LCD_AUDIO_CDN = "https://cdn.jsdelivr.net/gh/CalebWickert/learning-christian-doctrine@audio/";
+      var LCD_AUDIO_CDN = "https://cdn.jsdelivr.net/gh/CalebWickert/Learning-Christian-Doctrine@audio/";
       window.LCD_AUDIO_CDN = LCD_AUDIO_CDN;
       window.LCD_AUDIO_BASE = LCD_AUDIO_CDN;
       /* Four sermons were too large for jsDelivr to serve from
